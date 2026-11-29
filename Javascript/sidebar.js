@@ -126,28 +126,24 @@ function loadSidebarAndInit()
         <a href="index.html" class="brand">Alexander Lemke<span>Graphics Engineer</span></a>
         <a href="index.html" class="sidebarLink">Home</a>
         <div class="has-submenu">
-            <a href="about.html" class="sidebarLink sidebarLabel">About</a>
-            <div class="submenu">
-                <a href="bio.html">Bio</a>
-                <a href="resume.html">Resume</a>
-            </div>
+          <a href="bio.html" class="sidebarLink sidebarLabel">About</a>
+          <div class="submenu">
+            <a href="bio.html">Bio</a>
+            <a href="resume.html">Resume</a>
+            <a href="https://www.linkedin.com/in/axlemke" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="https://twitter.com/axlemke" target="_blank" rel="noopener">Twitter</a>
+          </div>
+        </div>
+        <div class="has-submenu">
+          <a href="projects.html" class="sidebarLink sidebarLabel">Projects</a>
+          <div class="submenu">
+            <a href="gameography.html">Gameography</a>
+            <a href="github.html">GitHub</a>
+            <a href="shadertoys.html">Shadertoys</a>
+            <a href="student-projects.html">Student Projects</a>
+          </div>
         </div>
         <a href="blog.html" class="sidebarLink">Blog</a>
-        <div class="has-submenu">
-            <a href="projects.html" class="sidebarLink sidebarLabel">Projects</a>
-            <div class="submenu">
-                <a href="gameography.html">Gameography</a>
-                <a href="github.html">GitHub</a>
-                <a href="shadertoys.html">Shadertoys</a>
-            </div>
-        </div>
-        <div class="has-submenu">
-            <a href="contact.html" class="sidebarLink sidebarLabel">Contact</a>
-            <div class="submenu">
-                <a href="https://www.linkedin.com/in/axlemke" target="_blank" rel="noopener">LinkedIn</a>
-                <a href="https://twitter.com/axlemke" target="_blank" rel="noopener">Twitter</a>
-            </div>
-        </div>
     </nav>
     `;
 

@@ -1,5 +1,5 @@
 // Renders a preview image for every shader in shadertoys/shaders_public.json using the
-// site's own ShadertoyRunner, and writes them to shadertoys/previews/<id>.jpg.
+// site's own ShadertoyRunner, and writes them to shadertoys/previews/<shader-name>.jpg.
 //
 // Usage (Node 22+, Chrome or Edge installed):
 //   node tools/capture_previews.mjs                 # all shaders
@@ -51,6 +51,9 @@ function serve() {
   });
   return new Promise(r => server.listen(0, '127.0.0.1', () => r(server)));
 }
+
+// "Noise Functions: 1" -> "noise-functions-1" (must match slugify() in Javascript/shaders_grid.js)
+const slugify = name => String(name).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
@@ -115,7 +118,7 @@ async function main() {
       })()`);
       if (result.error) { failures.push(`${sid} ${sh.info.name}: ${result.error}`); console.log(`FAIL  ${sid}  ${sh.info.name}`); continue; }
       const buf = Buffer.from(result.url.split(',')[1], 'base64');
-      await writeFile(join(OUT_DIR, sid + '.jpg'), buf);
+      await writeFile(join(OUT_DIR, slugify(sh.info.name) + '.jpg'), buf);
       console.log(`ok    ${sid}  ${sh.info.name.padEnd(32)} ${(buf.length / 1024).toFixed(0)} KB  ${Date.now() - t0} ms`);
     }
 

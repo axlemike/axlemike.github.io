@@ -3,7 +3,7 @@
    - Loads shadertoys/shaders_public.json (the Shadertoy export). On file:// (where fetch is
      blocked) it loads the generated JS copy instead (tools/build_shader_data.mjs), plus a
      data-URI texture bundle on demand, so shaders also run when the page is opened from disk.
-   - Each card shows a pre-rendered preview image (shadertoys/previews/<id>.jpg) so the grid
+   - Each card shows a pre-rendered preview image (shadertoys/previews/<shader-name>.jpg) so the grid
      looks right on every device, with or without WebGL.
    - "Run" opens a modal that renders the shader live with ShadertoyRunner (WebGL2).
    ES5 only.
@@ -56,6 +56,11 @@
         return loadScript('shadertoys/media/media_inline.js');
     }
 
+    // "Noise Functions: 1" -> "noise-functions-1" (must match tools/capture_previews.mjs)
+    function slugify(name) {
+        return String(name).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    }
+
     function describe(entry) {
         var info = entry.info || {};
         var passes = entry.renderpass || [];
@@ -66,9 +71,11 @@
             (rp.inputs || []).forEach(function (inp) { types[inp.type || inp.ctype] = true; });
         });
         var bufferCount = passes.filter(function (rp) { return rp.type === 'buffer'; }).length;
+        var title = info.name || info.id || 'Shader';
         return {
             id: info.id,
-            title: info.name || info.id || 'Shader',
+            title: title,
+            slug: slugify(title),
             url: 'https://www.shadertoy.com/view/' + info.id,
             raw: entry,
             runnable: passes.length > 0,
@@ -109,7 +116,7 @@
         img.decoding = 'async';
         img.width = 640; img.height = 360;
         img.onerror = function () { img.style.display = 'none'; card.classList.add('no-preview'); };
-        img.src = PREVIEW_DIR + item.id + '.jpg';
+        img.src = PREVIEW_DIR + item.slug + '.jpg';
         thumb.appendChild(img);
 
         if (item.runnable && canRun) thumb.appendChild(el('span', 'shader-thumb-play', '▶'));
@@ -126,7 +133,7 @@
         if (item.runnable && canRun) {
             thumb.addEventListener('click', function () { openModal(item, thumb); });
         }
-        actions.appendChild(externalLink(item.url, 'Shadertoy ↗', 'shader-btn'));
+        actions.appendChild(externalLink(item.url, 'Shadertoy', 'shader-btn'));
         body.appendChild(actions);
 
         card.appendChild(thumb);
@@ -174,7 +181,7 @@
         var box = el('div', 'shader-modal-box');
         var head = el('div', 'shader-modal-head');
         head.appendChild(el('h2', 'shader-modal-title', item.title));
-        head.appendChild(externalLink(item.url, 'Shadertoy ↗', 'shader-btn'));
+        head.appendChild(externalLink(item.url, 'Shadertoy', 'shader-btn'));
         var close = el('button', 'shader-modal-close', '✕');
         close.type = 'button';
         close.setAttribute('aria-label', 'Close');
@@ -231,7 +238,7 @@
                 status.textContent = '';
                 status.className = 'shader-status shader-status-error';
                 status.appendChild(el('span', null, 'This shader can’t run in this browser. '));
-                status.appendChild(externalLink(item.url, 'View it on Shadertoy ↗'));
+                status.appendChild(externalLink(item.url, 'View it on Shadertoy'));
                 return;
             }
             current.runner = runner;
