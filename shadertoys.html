@@ -1,26 +1,25 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <link rel="stylesheet" href="style.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script src="Javascript/site_meta.js"></script>
+    <meta name="description" content="Interactive WebGL previews of Alexander Lemke's Shadertoy shaders — ray tracers, noise functions, multipass effects and more.">
+    <meta property="og:title" content="Shadertoys — Alexander Lemke">
+    <meta property="og:description" content="Interactive WebGL previews of Alexander Lemke's Shadertoy shaders.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://axlemike.github.io/shadertoys.html">
     <title>Projects — Shadertoys</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <script src="Javascript/site_meta.js" defer></script>
 </head>
-<body>
-    <!-- Background shader canvas and overlay -->
-    <canvas id="bg-canvas" aria-hidden="true"></canvas>
-    <div id="bg-overlay" aria-hidden="true"></div>
-    <button id="bg-toggle" class="bg-toggle" aria-pressed="true">Disable background</button>
+<body class="page-wide">
     <header>
         <h1>Shadertoys</h1>
-        <nav>
-            <!-- sidebar injected from sidebar.html -->
-        </nav>
     </header>
 
     <main class="main">
-        <p>Click a card to launch a live preview or open the original on Shadertoy.</p>
+        <p>Shaders I've written on <a href="https://www.shadertoy.com/user/AxleMike" target="_blank" rel="noopener">Shadertoy</a>. Click a preview to run it live right here, or open the original.</p>
 
         <section class="shader-grid-section">
             <div id="shader-grid" class="shader-grid"></div>
@@ -35,13 +34,8 @@
             <li><a href="sitemap.html">Sitemap</a></li>
         </ul>
     </footer>
-    <script src="Javascript/sidebar.js"></script>
-    <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
-    <script src="Javascript/threejs_previews.js"></script>
-    <script src="Javascript/shadertoys/shaders_public_fallback.js"></script>
-    <script src="Javascript/shadertoys/shaders_index.js"></script>
-    <script src="Javascript/shaders_grid.js"></script>
-    <script src="Javascript/background_shader.js"></script>
+    <script src="Javascript/sidebar.js" defer></script>
+    <script src="Javascript/shadertoy_runner.js" defer></script>
+    <script src="Javascript/shaders_grid.js" defer></script>
 </body>
 </html>
-

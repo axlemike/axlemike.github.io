@@ -1,30 +1,32 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <link rel="stylesheet" href="style.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Projects by Alexander Lemke — shipped games, open source work and WebGL shader experiments.">
+    <meta property="og:title" content="Projects — Alexander Lemke">
+    <meta property="og:description" content="Projects by Alexander Lemke — shipped games, open source work and WebGL shader experiments.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://axlemike.github.io/projects.html">
     <title>Projects</title>
-    <style>
-        /* Add your custom CSS here */
-    </style>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <script src="Javascript/site_meta.js" defer></script>
 </head>
 <body>
-    <!-- Header section -->
     <header>
         <h1>Projects</h1>
-        <nav>
-        <script src="Javascript/site_meta.js"></script>
-            <!-- sidebar injected from sidebar.html -->
-        </nav>
     </header>
 
     <main class="main">
+        <ul class="page-links">
+            <li><a href="gameography.html">Gameography</a> — the games I've shipped and worked on.</li>
+            <li><a href="github.html">GitHub</a> — open source work and experiments.</li>
+            <li><a href="shadertoys.html">Shadertoys</a> — interactive WebGL shader previews.</li>
+        </ul>
     </main>
 
-    <!-- Footer section -->
     <footer>
-        <br/>
         <p>© <span class="copyright-year">2026</span> Alexander Lemke. All rights reserved.</p>
         <ul>
             <li><a href="https://github.com/axlemike">GitHub</a></li>
@@ -33,21 +35,6 @@
         </ul>
     </footer>
 
-    <script src="Javascript/sidebar.js"></script>
-    <script>
-        var coll = document.getElementsByClassName("collapsible");
-        for (var i = 0; i < coll.length; ++i) {
-            coll[i].addEventListener("click", function() {
-                this.classList.toggle("active");
-                var content = this.nextElementSibling;
-                if (content.style.maxHeight) {
-                    content.style.maxHeight = null;
-                } else {
-                    content.style.maxHeight = content.scrollHeight + "px";
-                }
-            });
-        }
-    </script>
+    <script src="Javascript/sidebar.js" defer></script>
 </body>
 </html>
-

@@ -1,49 +1,37 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <link rel="stylesheet" href="style.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sitemap for axlemike.github.io — all pages of Alexander Lemke's portfolio.">
     <title>Sitemap</title>
-    <style>
-        /* Sitemap-specific link colors: white with underlines */
-        main.main a {
-            color: #ffffff;
-            text-decoration: underline;
-        }
-        main.main a:hover,
-        main.main a:focus {
-            color: #ffffff;
-            text-decoration: underline;
-        }
-        /* Make sitemap lists slightly more compact */
-        main.main ul { margin-left: 1rem; }
-    </style>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <script src="Javascript/site_meta.js" defer></script>
 </head>
 <body>
     <header>
         <h1>Sitemap</h1>
     </header>
-        <script src="Javascript/site_meta.js"></script>
+
     <main class="main">
-        <h2>Site map</h2>
-        <ul>
+        <ul class="page-links">
             <li><a href="index.html">Home</a></li>
             <li><a href="blog.html">Blog</a></li>
-            <li>About
+            <li><a href="about.html">About</a>
                 <ul>
                     <li><a href="bio.html">Bio</a></li>
                     <li><a href="resume.html">Resume</a></li>
                 </ul>
             </li>
-            <li>Projects
+            <li><a href="projects.html">Projects</a>
                 <ul>
                     <li><a href="gameography.html">Gameography</a></li>
                     <li><a href="github.html">GitHub</a></li>
                     <li><a href="shadertoys.html">Shadertoys</a></li>
                 </ul>
             </li>
-            <li>Contact
+            <li><a href="contact.html">Contact</a>
                 <ul>
                     <li><a href="https://www.linkedin.com/in/axlemke" target="_blank" rel="noopener">LinkedIn</a></li>
                     <li><a href="https://twitter.com/axlemke" target="_blank" rel="noopener">Twitter</a></li>
@@ -51,11 +39,11 @@
             </li>
         </ul>
     </main>
-    
+
     <footer>
-        <br/>
         <p>© <span class="copyright-year">2026</span> Alexander Lemke. All rights reserved.</p>
     </footer>
+
+    <script src="Javascript/sidebar.js" defer></script>
 </body>
 </html>
-

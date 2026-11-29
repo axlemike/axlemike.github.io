@@ -1,754 +1,892 @@
-
-/* Styling the html elements */
-h1 {
-    font-family: verdana;
-    color: grey;
-    text-align: center;
-}
+/* ==========================================================================
+   axlemike.github.io — site stylesheet
+   Conservative CSS on purpose: custom properties, flexbox, grid (with block
+   fallback), rgba. Newer features (clamp, env(), backdrop-filter,
+   :focus-visible) are always preceded by a plain fallback.
+   ========================================================================== */
 
 :root {
+    /* Layout */
     --sidebar-width: 220px;
-    --sidebar-gutter: 18px;
+    --sidebar-gutter: 28px;
+    --content-max: 760px;
+    --content-wide: 1400px;
 
-    /* Sidebar color / sizing variables */
-    --sidebar-bg: #111;
-    --sidebar-link-bg: #303030;
-    --sidebar-text: #888888;
-    --sidebar-hover-bg: #ccc;
-    --sidebar-hover-text: #101010;
-    --sidebar-active-bg: #3a3a3a;
-    --sidebar-active-text: #f1f1f1;
+    /* Typography */
+    --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --font-ui: var(--font-body);
 
-    /* Submenu (dropdown) variables */
-    --submenu-bg: #202020;
-    --submenu-link-color: #cfcfcf;
-    --submenu-hover-bg: #2b2b2b;
-        /* Thumbnail height used for overlay button sizing */
-        --thumb-height: 180px;
-    --submenu-hover-text: #f1f1f1;
-    /* Footer link color variables */
-    --footer-link-color: #cfcfcf;
+    /* Colors */
+    --bg: #05060a;
+    --panel-bg: rgba(10, 11, 16, 0.78);
+    --panel-border: rgba(255, 255, 255, 0.07);
+    --body-text: #c9ced6;
+    --muted-text: #8d94a0;
+    --heading-text: #f1f3f6;
+    --accent: #5cc6d6;
+    --accent-2: #8f86f0;
+    --accent-soft: rgba(92, 198, 214, 0.14);
+
+    /* Sidebar */
+    --sidebar-bg: rgba(6, 7, 11, 0.92);
+    --sidebar-text: #a9b0bb;
+    --sidebar-hover-bg: rgba(255, 255, 255, 0.07);
+    --sidebar-hover-text: #ffffff;
+    --sidebar-active-bg: rgba(92, 198, 214, 0.13);
+    --sidebar-active-text: #ffffff;
+
+    /* Submenu (fly-out) */
+    --submenu-bg: #12141b;
+    --submenu-link-color: #cfd4dc;
+    --submenu-hover-bg: rgba(255, 255, 255, 0.08);
+    --submenu-hover-text: #ffffff;
+
+    /* Footer */
+    --footer-link-color: #aeb4be;
     --footer-link-hover: #ffffff;
+
+    /* Shader cards */
     --thumb-height: 180px;
+    --overlay-title-font: var(--font-body);
+}
+
+/* ---------------------------------------------------------------- base */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    background-color: var(--bg);
 }
 
 body {
-    background-color: black;
-    margin-left: calc(var(--sidebar-width) + var(--sidebar-gutter));
-    padding: 0px 10px;
-    color: grey;
+    margin: 0;
+    margin-left: var(--sidebar-width);
+    padding: 0 var(--sidebar-gutter) 72px;
+    min-height: 100%;
+    background-color: var(--bg);
+    color: var(--body-text);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
     scrollbar-gutter: stable;
+    overflow-x: hidden;
+}
 
-    /* animation-duration: 1.3s;
-    animation: linkScale;
-    animation-direction: alternate;
-    animation-name: backgroundChange;
-    animation-timing-function: ease; */
+/* Centred content column, sitting in the space to the right of the sidebar */
+header,
+main,
+footer {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    max-width: var(--content-max);
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Wider column for the shader grid */
+body.page-wide header,
+body.page-wide main,
+body.page-wide footer {
+    max-width: var(--content-wide);
+}
+
+header {
+    padding: 48px 0 8px;
+}
+
+h1 {
+    margin: 0 0 8px;
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 34px;
+    font-size: clamp(28px, 2.2vw + 18px, 42px);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    color: var(--heading-text);
+    text-align: left;
+}
+h1::after {
+    content: "";
+    display: block;
+    width: 56px;
+    height: 3px;
+    margin-top: 14px;
+    border-radius: 2px;
+    background: var(--accent);
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+}
+
+h2 {
+    margin: 28px 0 10px;
+    font-size: 19px;
+    font-weight: 650;
+    line-height: 1.3;
+    color: var(--heading-text);
+}
+main > h2:first-child,
+main > section:first-child > h2:first-child {
+    margin-top: 0;
 }
 
 p {
-    font-family: verdana;
+    margin: 0 0 14px;
     font-size: 16px;
+    line-height: 1.65;
+}
+p:last-child {
+    margin-bottom: 0;
 }
 
-li resume {
-    font-family: verdana;
+ul {
+    padding-left: 1.3em;
+}
+
+/* Main content panel — keeps text readable over the shader */
+.main {
+    margin-top: 20px;
+    padding: 28px 32px;
+    background: rgba(10, 11, 16, 0.9);
+    background: var(--panel-bg);
+    border: 1px solid var(--panel-border);
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
     font-size: 16px;
+    color: var(--body-text);
 }
 
-li credits {
-    font-family: verdana;
-    font-size: 16px;
+.lead {
+    font-size: 18px;
+    color: var(--heading-text);
 }
 
-a:link {
-    font-family: Arial Narrow;
+/* In-content links */
+main a,
+main a:visited {
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-color: rgba(92, 198, 214, 0.45);
+    text-underline-offset: 3px;
+}
+main a:hover,
+main a:focus {
+    color: #ffffff;
+    text-decoration-color: currentColor;
 }
 
+/* Keyboard focus ring (fallback first, then :focus-visible refinement) */
+a:focus,
+button:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+a:focus:not(:focus-visible),
+button:focus:not(:focus-visible) {
+    outline: none;
+}
+
+/* Simple link lists used on hub pages (Projects, Contact, Sitemap) */
+.page-links {
+    margin: 0;
+    padding-left: 1.2em;
+    line-height: 1.9;
+}
+.page-links ul {
+    padding-left: 1.2em;
+}
+
+/* ---------------------------------------------------------------- footer */
 footer {
-    font-family: verdana;
-    font-size: 10px;
-
-    p {
-        font-family: verdana;
-        font-size: 12px;
-    }
+    margin-top: 32px;
+    padding-top: 16px;
+    border-top: 1px solid var(--panel-border);
+    font-size: 13px;
+    color: var(--muted-text);
 }
-
-/* Footer links: always underlined for visibility, with clearer colors via variables */
-/* Use a separate setting group for footer visuals */
+footer p {
+    font-size: 13px;
+    margin: 0 0 6px;
+}
+footer ul {
+    list-style: none;
+    padding: 0;
+    margin: 6px 0 0;
+    display: flex;
+    flex-wrap: wrap;
+}
+footer li {
+    margin: 0 18px 6px 0;
+}
 footer a,
 footer a:link,
 footer a:visited {
     color: var(--footer-link-color);
     text-decoration: underline;
+    text-underline-offset: 3px;
 }
 footer a:hover {
     color: var(--footer-link-hover);
-    text-decoration: underline;
 }
 
-/* The sidebar menu */
+/* ==========================================================================
+   Sidebar
+   ========================================================================== */
 .sidenav {
-    height: 100%; /* Full-height: remove this if you want "auto" height */
-    width: var(--sidebar-width); /* Set the width of the sidebar */
-    position: fixed; /* Fixed Sidebar (stay in place on scroll) */
-    z-index: 1000; /* Stay on top */
-    top: 0; /* Stay at the top */
-    left: 0;
-    background-color: var(--sidebar-bg); /* Black */
-    overflow-x: visible; /* allow submenu to extend to the right */
-    text-decoration: none;
-    font-family: "Arial Narrow", Arial, sans-serif;
-    padding-top: 20px;
-}
-
-/* The navigation menu links (non-sidebarLink anchors) */
-.sidenav a:not(.sidebarLink) {
-    padding: 6px 8px 6px 16px;
-    text-decoration: none;
-    font-size: 25px;
-    color: #818181;
-    display: block;
-    transition: color 160ms ease;
-}
-
-
-
-
-/* When you mouse over the navigation links, change their color */
-.sidenav > a:hover {
-    color: var(--sidebar-hover-text);
-}
-  
-/* Style page content */
-.main {
-    margin-left: 0; /* spacing handled by body margin-left (var --sidebar-width) */
-    padding: 0px 10px;
-    font-family: Verdana, "Arial Narrow", Arial, sans-serif;
-    font-size: 16px;
-    color: grey;
-}
-
-/* Page-scoped typography scaffold for gameography.html
-    Targets the page via #gameography so you can later tweak headers
-    and list styling here without affecting other pages. These rules
-    intentionally inherit current values so there is no visual change.
-*/
-#gameography {
-    font-family: inherit;
-    font-size: inherit;
-    color: inherit;
-}
-
-#gameography h2,
-#gameography h3 {
-    font-family: inherit;
-    font-weight: inherit;
-    color: inherit;
-}
-
-#gameography ul,
-#gameography li {
-    font-family: inherit;
-    font-size: inherit;
-    color: inherit;
-}
-
-/* Page-specific link colors for `gameography.html` */
-#gameography a,
-#gameography a:visited {
-    color: var(--submenu-link-color);
-    text-decoration: underline;
-}
-#gameography a:hover,
-#gameography a:focus {
-    color: var(--submenu-hover-text);
-    opacity: 0.95;
-}
-
-/* Make Gameography headings and lists match site visual style (page-scoped) */
-#gameography h2 {
-    color: var(--sidebar-text);
-    font-family: "Arial Narrow", Arial, sans-serif;
-    font-weight: 600;
-    font-size: 18px;
-    margin: 18px 0 8px;
-    padding-left: 10px;
-    border-left: 4px solid #3a3a3a;
-}
-
-#gameography ul {
-    margin: 6px 0 18px 1.2em;
-    padding-left: 0;
-}
-
-#gameography li {
-    margin-bottom: 6px;
-    color: var(--sidebar-text);
-}
-
-/* Page-specific link colors for `contact.html` (scoped via #contact) */
-#contact a,
-#contact a:visited {
-    color: var(--footer-link-color);
-    text-decoration: underline;
-}
-#contact a:hover,
-#contact a:focus {
-    color: var(--footer-link-hover);
-}
-  
-/* On smaller screens, where height is less than 450px, change the style of the sidebar (less padding and a smaller font size) */
-@media screen and (max-height: 450px) {
-    .sidenav {padding-top: 15px;}
-    .sidenav a {font-size: 18px;}
-}
-
-/* body:has(div a:hover) {
-    animation: linkScale;
-    animation-fill-mode: forwards;
-    animation-duration: 1.3s;
-    animation-name: backgroundChange;
-    animation-timing-function: ease-in-out;
-} */
-
-/* body:has(div a:not:hover) {
-    animation-duration: 1.3s;
-    animation: linkScale;
-    animation-direction: alternate;
-    animation-name: backgroundChange;
-    animation-timing-function: ease;
-} */
-
-#inner {
-    display: table;
-    margin: 0 auto;
-}
-
-#outer {
-    /* border: 0.05em solid red; */
-    width:100%;
-    display: flex;
-    justify-content: center;
-}
-
-/* Style the button that is used to open and close the collapsible content */
-.collapsible {
-    background-color: #303030;
-    color: #888888;
-    cursor: pointer;
-    padding: 18px;
-    width: 100%;
-    border: none;
-    text-align: left;
-    outline: none;
-    font-size: 15px;
-  }
-  
-  /* Add a background color to the button if it is clicked on (add the .active class with JS), and when you move the mouse over it (hover) */
-  .active, .collapsible:hover {
-    background-color: #ccc;
-    color: #101010;
-  }
-  
-/* Style the collapsible content. Note: hidden by default */
-.Shadertoys {
-    padding: 0 18px;
-    background-color: #010101;
-    max-height: 0;
-    overflow: hidden;
-    transition: max-height 0.2s ease-out;
-}
-
-/* Style the collapsible content. Note: hidden by default */
-.IndividualShaderToy {
-    padding: 0 18px;
-    background-color: #010101;
-    max-height: 0;
-    overflow: hidden;
-    transition: max-height 0.2s ease-out;
-}
-
-/* Style the collapsible content. Note: hidden by default */
-.ResumeEntry {
-    padding: 0 18px;
-    background-color: #010101;
-    overflow: hidden;
-    transition: max-height 0.2s ease-out;
-}
-
-/* Style the button that is used to open and close the collapsible content */
-.resumeCollapsible {
-    background-color: #303030;
-    color: #888888;
-    cursor: pointer;
-    padding: 18px;
-    width: 100%;
-    border: none;
-    text-align: left;
-    outline: none;
-    font-size: 15px;
-  }
-  
-  /* Add a background color to the button if it is clicked on (add the .active class with JS), and when you move the mouse over it (hover) */
-  .active, .resumeCollapsible:hover {
-    background-color: #ccc;
-    color: #101010;
-  }
-
-/* Visual, non-interactive headers for resume sections */
-.resumeHeader {
-        background-color: #242424;
-        color: #e6e6e6;
-        padding: 18px;
-        font-size: 16px;
-    font-family: "Arial Narrow", Arial, sans-serif;
-    font-weight: 600;
-        border-left: 4px solid #3a3a3a;
-        margin: 12px 0 6px 0;
-}
-
-/* Animated Projects title: current subpage vs Projects label */
-#pageAnimatedTitle {
-    position: relative;
-    overflow: hidden;
-    height: 1.2em;
-}
-#pageAnimatedTitle span {
-    display: inline-block;
-    position: absolute;
-    left: 0;
-    top: 0;
-    white-space: nowrap;
-    transition: transform 280ms cubic-bezier(.2,.9,.3,1), opacity 220ms ease;
-}
-.title-current {
-    transform: translateX(0);
-    opacity: 1;
-}
-.title-projects {
-    transform: translateX(-100%);
-    opacity: 0;
-}
-/* when hovering the Projects menu, show the Projects label (slide in) */
-#pageAnimatedTitle.show-projects .title-current {
-    transform: translateX(100%);
-    opacity: 0;
-}
-#pageAnimatedTitle.show-projects .title-projects {
-    transform: translateX(0);
-    opacity: 1;
-}
-
-/* Animated label inside the sidebar Projects button */
-.sidebarLink.has-animated {
-    position: relative;
-    overflow: hidden;
-    /* remove fixed height to avoid vertical shifting; keep same padding as .sidebarLink */
-    padding: 18px;
-}
-.sidebarLink.has-animated span {
-    display: inline-block;
-    position: absolute;
-    left: 16px;
-    top: 50%;
-    /* initial vertical centering; horizontal movement uses translateX */
-    transform: translateY(-50%);
-    white-space: nowrap;
-    transition: transform 240ms cubic-bezier(.2,.9,.3,1), opacity 180ms ease, color 160ms ease;
-    /* inherit font properties from parent so label sizing matches other sidebar links */
-    font-family: inherit;
-    font-size: inherit;
-    line-height: inherit;
-}
-.sidebarLink.has-animated .title-current {
-    transform: translateY(-50%) translateX(0);
-    opacity: 1;
-}
-.sidebarLink.has-animated .title-default {
-    transform: translateY(-50%) translateX(-100%);
-    opacity: 0;
-}
-.sidebarLink.has-animated.show-default .title-current {
-    transform: translateY(-50%) translateX(100%);
-    opacity: 0;
-}
-.sidebarLink.has-animated.show-default .title-default {
-    transform: translateY(-50%) translateX(0);
-    opacity: 1;
-}
-
-/* Ensure active/hover states still apply visually */
-.sidebarLink.has-animated.active,
-.sidebarLink.has-animated.active:hover {
-    background-color: #3a3a3a;
-    color: #f1f1f1;
-}
-
-/* Background shader canvas and controls */
-#bg-canvas {
     position: fixed;
-    left: 0;
     top: 0;
-    width: 100%;
+    left: 0;
+    z-index: 1000;
+    width: var(--sidebar-width);
     height: 100%;
-    z-index: 0;
+    padding: 24px 12px;
+    background-color: #06070b;
+    background-color: var(--sidebar-bg);
+    border-right: 1px solid var(--panel-border);
+    font-family: var(--font-ui);
+}
+
+/* Name / title at the top of the nav */
+.sidenav .brand {
     display: block;
+    padding: 4px 10px 22px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--panel-border);
+    color: var(--heading-text);
+    text-decoration: none;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0.01em;
 }
-#bg-overlay {
-    position: fixed;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0,0,0,0.35);
-    pointer-events: none;
-    z-index: 0;
-}
-
-/* Ensure page content and UI are above the background */
-body > *:not(#bg-canvas):not(#bg-overlay):not(#bg-toggle) {
-    position: relative;
-    z-index: 1;
-}
-
-.bg-toggle {
-    position: fixed;
-    right: 14px;
-    bottom: 14px;
-    z-index: 2;
-    background: rgba(20,20,20,0.7);
-    color: #fff;
-    border: 1px solid rgba(255,255,255,0.08);
-    padding: 8px 10px;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 13px;
-    backdrop-filter: blur(4px);
-    transition: opacity 160ms ease, transform 160ms ease;
-}
-.bg-toggle:hover { opacity: 0.95; transform: translateY(-1px); }
-
-@media (prefers-reduced-motion: reduce) {
-    .bg-toggle { transition: none; }
+.sidenav .brand span {
+    display: block;
+    margin-top: 4px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
 }
 
-
-/* Style the collapsible content. Note: hidden by default */
-/* spacer divs removed; use margins on sidebar links */
-
-
-/* Style the button that is used to open and close the collapsible content */
-.sidebarAbout {
-    background-color: #303030;
-    color: #888888;
-    cursor: pointer;
-    padding: 18px;
-    width: 100%;
-    border: none;
-    text-align: left;
-    outline: none;
-    font-size: 15px;
-  }
-  
-  /* Add a background color to the button if it is clicked on (add the .active class with JS), and when you move the mouse over it (hover) */
-  .active, .sidebarAbout:hover {
-    background-color: #ccc;
-    color: #101010;
-  }
-
-  /* Style the button that is used to open and close the collapsible content */
-.sidebarExperience {
-    background-color: #303030;
-    color: #888888;
-    cursor: pointer;
-    padding: 18px;
-    width: 100%;
-    border: none;
-    text-align: left;
-    outline: none;
-    font-size: 15px;
-  }
-  
-  /* Add a background color to the button if it is clicked on (add the .active class with JS), and when you move the mouse over it (hover) */
-  .active, .sidebarExperience:hover {
-    background-color: #ccc;
-    color: #101010;
-  }
-
-/* General sidebar link style (use for all sidebar buttons) */
+/* Top-level nav items */
 .sidebarLink {
-    background-color: #303030;
-    color: #888888;
-    cursor: pointer;
-    padding: 18px;
-    border: none;
-    text-align: left;
-    outline: none;
-    font-size: 15px;
     display: flex;
     align-items: center;
-    box-sizing: border-box; /* ensure padding is included in width */
     width: 100%;
-    margin-bottom: 14px; /* increased spacing between sidebar links */
-    min-height: 44px; /* consistent button height */
-    line-height: 1.1;
-    transition: color 160ms ease, background-color 160ms ease;
-}
-
-/* Force no underlines and neutral button appearance for sidebar items */
-.sidenav .sidebarLink,
-.sidenav a.sidebarLink,
-.sidenav .sidebarLink.sidebarLabel {
-    text-decoration: none !important;
+    min-height: 42px;
+    margin: 0 0 4px;
+    padding: 10px 12px;
+    border: none;
+    border-radius: 8px;
+    background-color: transparent;
+    color: var(--sidebar-text);
+    font-family: var(--font-ui);
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.2;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
     -webkit-appearance: none;
     appearance: none;
-    border: none;
-    background-clip: padding-box;
+    transition: color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
 }
-
-/* Ensure sidebar buttons/anchors use consistent box model */
-.sidenav .sidebarLink,
-.sidenav a.sidebarLink {
-    box-sizing: border-box;
-    display: flex;
-    align-items: center;
-}
-
-/* Strongly enforce outer sidebar label font/size so it doesn't inherit other rules */
-.sidenav .sidebarLink {
-    font-family: "Arial Narrow", Arial, sans-serif;
-    font-size: 15px;
-    line-height: 1.1;
-}
-
-/* Outer parent labels (About/Projects) are non-anchor buttons; ensure they match anchors */
-.sidenav .sidebarLink.sidebarLabel {
-    font-family: inherit;
-    font-size: inherit;
-}
-
-/* Inner submenu links (dropdown) — visually smaller than outer labels */
-.sidenav .has-submenu .submenu a {
-    font-family: "Arial Narrow", Arial, sans-serif;
-    font-size: 14px;
-    line-height: 1.1;
-}
-
-/* Hover state for sidebar links */
-.sidebarLink:hover {
-    background-color: var(--sidebar-hover-bg);
-    color: var(--sidebar-hover-text);
-}
-
-/* When hovering or focusing within the submenu, highlight the parent Projects label
-   so it behaves like other hovered sidebar links. Also support keyboard focus. */
+.sidebarLink:hover,
 .has-submenu:hover > .sidebarLink,
 body:not(.using-mouse) .has-submenu:focus-within > .sidebarLink {
     background-color: var(--sidebar-hover-bg);
     color: var(--sidebar-hover-text);
 }
 
-/* Active (current page) sidebar state — distinct from hover */
-.sidebarLink.active {
-    background-color: var(--sidebar-active-bg);
-    color: var(--sidebar-active-text);
-    font-weight: 400;
-}
-
-/* Keep active link color stable on hover */
+/* Current page */
+.sidebarLink.active,
 .sidebarLink.active:hover {
     background-color: var(--sidebar-active-bg);
     color: var(--sidebar-active-text);
+    box-shadow: inset 3px 0 0 var(--accent);
 }
 
-/* Prevent the .sidenav hover animation from affecting active links */
-.sidebarLink.active,
-.sidebarLink.active:hover,
-.submenu a.active,
-.submenu a.active:hover {
-    animation: none !important;
-    -webkit-animation: none !important;
-}
-
-/* Submenu that appears when hovering over a parent sidebar item */
+/* Parent items with a fly-out submenu */
 .has-submenu {
     position: relative;
-    margin-bottom: 14px; /* match spacing of .sidebarLink */
+    margin-bottom: 4px;
 }
-
-.has-submenu .sidebarLink { margin-bottom: 0; height: 44px; }
+.has-submenu > .sidebarLink {
+    margin-bottom: 0;
+}
+.has-submenu > .sidebarLink::after {
+    content: "\203A"; /* › */
+    margin-left: auto;
+    padding-left: 8px;
+    font-size: 18px;
+    line-height: 1;
+    opacity: 0.45;
+}
 
 .has-submenu .submenu {
-    /* Inner (dropdown) submenu — visually distinct group from outer sidebar */
     display: none;
     position: absolute;
-    left: 100%; /* place to the right of the parent */
-    top: 0; /* align with parent link */
-    background-color: var(--submenu-bg);
-    padding: 8px;
-    border-radius: 4px;
-    min-width: var(--sidebar-width);
-    box-shadow: 0 6px 18px rgba(0,0,0,0.5);
+    top: -6px;
+    left: 100%;
     z-index: 50;
+    min-width: 200px;
+    padding: 6px;
+    margin-left: 0;
+    background-color: var(--submenu-bg);
+    border: 1px solid var(--panel-border);
+    border-radius: 10px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
 }
-
-.has-submenu:hover .submenu {
+.has-submenu:hover .submenu,
+.has-submenu:focus-within .submenu {
     display: block;
 }
 
-/* Force Projects parent to match other link hover/active visuals (higher specificity). */
-.sidenav .has-submenu:hover > .sidebarLink,
-body:not(.using-mouse) .sidenav .has-submenu:focus-within > .sidebarLink,
-.sidenav .has-submenu .sidebarLink.projectsLabel:hover {
-    background-color: var(--sidebar-hover-bg) !important;
-    color: var(--sidebar-hover-text) !important;
-}
-
-/* Ensure animated title spans inside Projects label also pick up the hover color */
-.sidenav .has-submenu:hover > .sidebarLink .title-current,
-.sidenav .has-submenu:hover > .sidebarLink .title-default {
-    color: var(--sidebar-hover-text) !important;
-}
-
-.submenu a {
-    background-color: transparent;
+.submenu a,
+.submenu a:visited {
+    display: block;
+    padding: 9px 12px;
+    border-radius: 6px;
     color: var(--submenu-link-color);
-    font-family: "Arial Narrow", Arial, sans-serif; /* match sidebar font */
-    padding: 8px 10px;
-    display: block;
-    text-decoration: none;
+    font-family: var(--font-ui);
     font-size: 14px;
-    border-radius: 2px;
-    margin-bottom: 6px;
-}
-
-.has-submenu .submenu a:hover,
-.has-submenu .submenu a:focus {
-    /* Make inner submenu highlight more like the outer menu: light box with dark text */
-    background-color: #ffffff;
-    color: #101010;
-}
-
-/* Prevent the top-level .sidenav hover animation from affecting submenu links
-   and ensure active submenu links keep a light color instead of switching to dark. */
-.submenu a {
-    animation: none;
-    transition: background-color 160ms ease, color 160ms ease;
-}
-
-.submenu a.active {
-    background-color: #666;
-    color: #f1f1f1;
-}
-
-/* Keep active submenu link color stable on hover */
-.submenu a.active:hover {
-    background-color: #666;
-    color: #f1f1f1;
-}
-
-.sidenav .has-submenu .submenu a:hover {
-    /* Ensure higher-specificity cases also use white highlight + dark text */
-    background-color: #ffffff !important;
-    color: #101010 !important;
-}
-
-/* Do not visually highlight submenu items for the current page; keep them same as normal state */
-.submenu a.active,
-.submenu a.active:hover {
-    background-color: transparent !important;
-    color: #cfcfcf !important;
-}
-
-/* Shader grid styles (deferred preview grid and overlay) */
-.shader-grid { padding: 12px 16px; }
-.shader-grid-inner { display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:12px; }
-.shader-card { position:relative; background: rgba(34,34,34,0.9); color:var(--submenu-link-color); border-radius:6px; overflow:hidden; box-shadow:0 1px 6px rgba(0,0,0,.5); transition: background-color 220ms ease, color 220ms ease, transform 180ms ease, box-shadow 220ms ease; }
-.shader-title { padding:8px 10px; font-size:14px; font-family:"Arial Narrow", Arial, sans-serif; transition: color 200ms ease; }
-.shader-card-title { display:block; padding:10px 12px; font-size:14px; font-family:"Arial Narrow", Arial, sans-serif; color:var(--submenu-link-color); background:transparent; transition: color 180ms ease, background 180ms ease, font-weight 160ms ease; }
-.shader-thumb { display:flex; align-items:center; justify-content:center; background:#0b0b0b; height:var(--thumb-height); position:relative; transition: background-color 220ms ease, filter 180ms ease; }
-.shader-thumb canvas{ width:100%; height:100%; display:block; }
-.shader-play{ position:absolute; width:44px; height:44px; border-radius:50%; background:rgba(0,0,0,0.5); color:#fff; border:1px solid rgba(255,255,255,0.06); font-size:16px; cursor:pointer; transition: background-color 180ms ease, color 180ms ease, transform 120ms ease; }
-.shader-play-top, .shader-play-bottom { position:absolute; left:0; right:0; width:100%; height:50%; border-radius:0; background:rgba(0,0,0,0.55); display:flex; align-items:center; justify-content:center; font-size:14px; color:#fff; z-index:10; pointer-events:auto; transition: background-color 160ms ease, color 160ms ease, transform 120ms ease; }
-.shader-play-top { top:0; border-bottom:1px solid rgba(255,255,255,0.06); }
-.shader-play-bottom { bottom:0; }
-
-/* Overlay container for split buttons: hidden until hovering the card */
-.shader-overlay-buttons { position:absolute; left:0; right:0; top:0; height:var(--thumb-height); z-index:20; display:block; opacity:0; pointer-events:none; transition: opacity 160ms ease; }
-.shader-card:hover .shader-overlay-buttons { opacity:1; pointer-events:auto; }
-.shader-badges { position:absolute; left:8px; top:8px; display:flex; gap:6px; align-items:center; z-index:15; pointer-events:none; }
-.shader-badge{ font-size:11px; line-height:1; padding:4px 7px; border-radius:10px; text-transform:lowercase; letter-spacing:.2px; background:rgba(0,0,0,0.55); color:#d8d8d8; border:1px solid rgba(255,255,255,0.08); pointer-events:none; transition: opacity 160ms ease, transform 160ms ease; display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; }
-.shader-thumb img.shader-thumb-static { position:relative; z-index:0; display:block; width:100%; height:100%; }
-.shader-badge-external{ color:#f0f0f0; }
-.shader-badge-multipass{ color:#cfcfcf; }
-.shader-badge-single-pass{ color:#bdbdbd; }
-.shader-error{ color:#f88; padding:10px; font-size:12px; white-space:pre-wrap; }
-.shader-hint{ padding:6px 10px; font-size:12px; color:#bbb; }
-
-/* Make offline grid links match theme instead of blue default anchors */
-.shader-link,
-.shader-link:visited {
-    color: var(--submenu-link-color);
+    line-height: 1.2;
     text-decoration: none;
+    transition: background-color 140ms ease, color 140ms ease;
+}
+.submenu a:hover,
+.submenu a:focus {
+    background-color: var(--submenu-hover-bg);
+    color: var(--submenu-hover-text);
+}
+
+/* Animated label inside a parent item when on one of its subpages
+   (sidebar.js injects .title-current / .title-default spans) */
+.sidebarLink.has-animated {
+    position: relative;
+    overflow: hidden;
+    height: 42px;
+}
+.sidebarLink.has-animated span {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    white-space: nowrap;
+    -webkit-transform: translateY(-50%);
+    transform: translateY(-50%);
+    transition: transform 240ms cubic-bezier(.2, .9, .3, 1), opacity 180ms ease;
+}
+.sidebarLink.has-animated .title-current {
+    -webkit-transform: translateY(-50%) translateX(0);
+    transform: translateY(-50%) translateX(0);
+    opacity: 1;
+}
+.sidebarLink.has-animated .title-default {
+    -webkit-transform: translateY(-50%) translateX(-100%);
+    transform: translateY(-50%) translateX(-100%);
+    opacity: 0;
+}
+.sidebarLink.has-animated.show-default .title-current {
+    -webkit-transform: translateY(-50%) translateX(100%);
+    transform: translateY(-50%) translateX(100%);
+    opacity: 0;
+}
+.sidebarLink.has-animated.show-default .title-default {
+    -webkit-transform: translateY(-50%) translateX(0);
+    transform: translateY(-50%) translateX(0);
+    opacity: 1;
+}
+
+/* Short screens (landscape phones/tablets): tighten the sidebar */
+@media screen and (max-height: 520px) {
+    .sidenav { padding-top: 12px; padding-bottom: 12px; }
+    .sidenav .brand { padding-bottom: 10px; margin-bottom: 8px; font-size: 15px; }
+    .sidebarLink { min-height: 34px; padding: 7px 12px; margin-bottom: 2px; font-size: 14px; }
+    .sidebarLink.has-animated { height: 34px; }
+    .has-submenu { margin-bottom: 2px; }
+}
+
+/* ==========================================================================
+   Page-specific content
+   ========================================================================== */
+
+/* Gameography */
+.game-list {
+    list-style: none;
+    margin: 0 0 8px;
+    padding: 0;
+}
+.game-list li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--panel-border);
+}
+.game-list li:last-child {
+    border-bottom: none;
+}
+.game-title {
+    flex: 1 1 240px;
+    margin-right: 16px;
+    color: var(--heading-text);
+    font-weight: 600;
+}
+.game-meta {
+    flex: 0 1 auto;
+    color: var(--muted-text);
+    font-size: 14px;
+}
+.game-year {
+    display: inline-block;
+    margin-left: 10px;
+    padding: 1px 8px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+#gameography h2 {
+    padding-left: 12px;
+    border-left: 3px solid var(--accent);
+}
+
+/* Resume */
+.resumeHeader {
+    margin: 24px 0 8px;
+    padding: 0 0 0 12px;
+    border-left: 3px solid var(--accent);
+    color: var(--heading-text);
+    font-size: 19px;
+    font-weight: 650;
+    line-height: 1.3;
+}
+.resumeHeader:first-child {
+    margin-top: 0;
+}
+.ResumeEntry ul {
+    margin: 0;
+    padding-left: 1.3em;
+}
+.ResumeEntry li {
+    margin-bottom: 8px;
+}
+
+/* 404 page has no sidebar */
+body.no-sidebar {
+    margin-left: 0;
+}
+
+/* ==========================================================================
+   Background shader canvas, overlay and toggle
+   ========================================================================== */
+#bg-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
     display: block;
+    pointer-events: none;
 }
-.shader-link:focus {
-    outline: 2px solid rgba(255,255,255,0.06);
-    outline-offset: 2px;
-}
-.shader-link:hover .shader-thumb {
-    filter: brightness(1.04);
+#bg-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    background: rgba(0, 0, 0, 0.18);
+    pointer-events: none;
 }
 
-/* Hover highlight for shader cards (cards = tiles) */
+/* Static fallback when WebGL is unavailable (set by background_shader.js) */
+html.bg-static body {
+    background-color: var(--bg);
+    background-image: radial-gradient(ellipse at 50% 45%, rgba(92, 198, 214, 0.10) 0%, rgba(143, 134, 240, 0.06) 28%, rgba(0, 0, 0, 0) 60%),
+                      linear-gradient(180deg, #070a12 0%, #030409 100%);
+    background-attachment: fixed;
+}
+
+.bg-toggle {
+    position: fixed;
+    right: 14px;
+    bottom: 14px;
+    right: calc(14px + env(safe-area-inset-right, 0px));
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    z-index: 900;
+    padding: 7px 12px;
+    border: 1px solid var(--panel-border);
+    border-radius: 999px;
+    background: rgba(12, 13, 18, 0.85);
+    color: var(--muted-text);
+    font-family: var(--font-ui);
+    font-size: 12px;
+    line-height: 1.2;
+    cursor: pointer;
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    transition: color 160ms ease, border-color 160ms ease;
+}
+.bg-toggle:hover {
+    color: #ffffff;
+    border-color: rgba(92, 198, 214, 0.5);
+}
+
+/* ==========================================================================
+   Shader gallery (shadertoys.html)
+   ========================================================================== */
+.shader-grid {
+    padding: 8px 0 0;
+}
+.shader-grid-inner {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    grid-gap: 18px;
+    gap: 18px;
+}
+.shader-note,
+.shader-empty {
+    color: var(--muted-text);
+    font-size: 14px;
+}
+
+.shader-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--panel-border);
+    border-radius: 10px;
+    background: rgba(18, 20, 28, 0.92);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+    transition: transform 180ms ease, box-shadow 220ms ease, border-color 220ms ease;
+}
 .shader-card:hover {
-    background: #f6f6f6;
-    color: #101010;
-    transform: translateY(-6px);
-    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-}
-.shader-card:hover .shader-title { color: #101010; }
-.shader-card.hover-bottom .shader-title,
-.shader-card.hover-bottom:hover .shader-title { /* removed special hover styling — keep title consistent */ }
-.shader-card.hover-top .shader-title,
-.shader-card.hover-top:hover .shader-title { /* removed special hover styling — keep title consistent */ }
-.shader-card:hover .shader-thumb { background: #ffffff; }
-.shader-card:hover .shader-play:not(.shader-play-top):not(.shader-play-bottom) { background: rgba(255,255,255,0.95); color: #101010; border-color: rgba(0,0,0,0.06); transform: scale(1.03); }
-.shader-play-top:hover, .shader-play-bottom:hover { background: #fff; color: #101010; }
-.shader-card:hover .shader-badge { opacity: 0; transform: translateY(-6px); pointer-events:none; }
-.shader-link:hover .shader-badge { opacity: 0; transform: translateY(-6px); pointer-events:none; }
-
-/* When a card was recently run, keep the badge visible above the paused result */
-.shader-card.show-badge .shader-badge { opacity: 1; transform: none; pointer-events: none; }
-/* But if the user hovers the card, the badge should still fade out */
-.shader-card.show-badge:hover .shader-badge { opacity: 0; transform: translateY(-6px); pointer-events: none; }
-
-/* Keep link-wrapped cards consistent when offline */
-.shader-link:hover .shader-card,
-.shader-link:focus .shader-card {
-    background: #f6f6f6;
-    color: #101010;
+    -webkit-transform: translateY(-3px);
+    transform: translateY(-3px);
+    border-color: rgba(92, 198, 214, 0.5);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
 }
 
-/* overlay */
-.shader-overlay{ position:fixed; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; padding:20px; background:transparent; z-index:2200; overflow:auto; }
-.shader-overlay-canvas{ width:100%; max-width:900px; max-height:80vh; height:auto; background:#000; border-radius:6px; display:block; }
-.shader-overlay-title{ color:#fff; font-weight:600; margin:0; text-align:center; font-size:18px; max-width:90vw; }
-.shader-overlay-close{ position:fixed; top:18px; right:18px; z-index:2300; background:transparent; color:#fff; border:none; font-size:22px; cursor:pointer; }
-
-.threejs-mount{ width:100%; max-width:900px; max-height:80vh; display:block; }
-.threejs-mount canvas{ width:100% !important; height:auto !important; display:block; }
-
-/* Overlay typography group - keep overlay title styling configurable for page-specific tweaks */
-:root {
-    --overlay-title-font: "Verdana", Arial, sans-serif;
+/* Thumbnail: 16:9 box (padding hack works everywhere, no aspect-ratio needed) */
+.shader-thumb {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 0;
+    padding: 0 0 56.25%;
+    margin: 0;
+    border: 0;
+    overflow: hidden;
+    cursor: pointer;
+    background-color: #07080c;
+    background-image: radial-gradient(ellipse at 30% 20%, rgba(92, 198, 214, 0.14) 0%, rgba(0, 0, 0, 0) 55%),
+                      radial-gradient(ellipse at 80% 90%, rgba(143, 134, 240, 0.14) 0%, rgba(0, 0, 0, 0) 55%);
+    color: inherit;
+    font: inherit;
+    text-align: left;
 }
-.shader-overlay-title { font-family: var(--overlay-title-font); }
-
-@media (max-width:640px){
-    :root { --thumb-height: 140px; }
-    .shader-grid-inner{ grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+.shader-thumb-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: -webkit-filter 200ms ease, filter 200ms ease, transform 300ms ease;
+}
+.shader-thumb:hover .shader-thumb-img,
+.shader-thumb:focus .shader-thumb-img {
+    -webkit-filter: brightness(1.12);
+    filter: brightness(1.12);
+}
+.shader-thumb-play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 52px;
+    height: 52px;
+    margin: -26px 0 0 -26px;
+    border-radius: 50%;
+    background: rgba(5, 6, 10, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #ffffff;
+    font-size: 18px;
+    line-height: 50px;
+    text-align: center;
+    text-indent: 3px;
+    opacity: 0.8;
+    transition: opacity 160ms ease, background-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+.shader-thumb:hover .shader-thumb-play,
+.shader-thumb:focus .shader-thumb-play {
+    opacity: 1;
+    background: rgba(92, 198, 214, 0.9);
+    color: #05060a;
+    -webkit-transform: scale(1.08);
+    transform: scale(1.08);
 }
 
+.shader-badges {
+    position: absolute;
+    left: 8px;
+    top: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    pointer-events: none;
+}
+.shader-badge {
+    display: inline-block;
+    margin: 0 6px 6px 0;
+    padding: 3px 8px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.62);
+    color: #d8dce3;
+    font-size: 11px;
+    line-height: 1.3;
+    white-space: nowrap;
+}
+.shader-badge-multipass { color: var(--accent); }
+
+.shader-card-body {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 14px;
+}
+.shader-card-title {
+    flex: 1 1 auto;
+    margin: 0 10px 0 0;
+    color: var(--heading-text);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+.shader-card-actions {
+    display: flex;
+    flex: 0 0 auto;
+}
+.shader-card-actions .shader-btn { margin: 0; }
+
+/* Buttons (used on cards and in the modal) */
+.shader-btn,
+main a.shader-btn,
+main a.shader-btn:visited {
+    display: inline-block;
+    margin: 0 8px 0 0;
+    padding: 7px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--body-text);
+    font-family: var(--font-ui);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.2;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+.shader-btn:hover,
+.shader-btn:focus,
+main a.shader-btn:hover {
+    border-color: rgba(92, 198, 214, 0.6);
+    color: #ffffff;
+    text-decoration: none;
+}
+
+/* Live-run modal */
+html.modal-open,
+html.modal-open body {
+    overflow: hidden;
+}
+.shader-modal {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 2200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    overflow: auto;
+    background: rgba(0, 0, 0, 0.92);
+}
+.shader-modal-box {
+    max-width: 100%;
+    margin: auto;
+}
+.shader-modal-head {
+    display: flex;
+    align-items: center;
+    margin: 0 0 12px;
+}
+.shader-modal-title {
+    flex: 1 1 auto;
+    margin: 0 12px 0 0;
+    color: #ffffff;
+    font-family: var(--overlay-title-font);
+    font-size: 18px;
+    font-weight: 650;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.shader-modal-head .shader-btn {
+    flex: 0 0 auto;
+    color: var(--body-text);
+}
+.shader-modal-close {
+    flex: 0 0 auto;
+    width: 40px;
+    height: 40px;
+    margin-left: 4px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    font-size: 18px;
+    cursor: pointer;
+}
+.shader-modal-close:hover { background: rgba(255, 255, 255, 0.18); }
+.shader-stage {
+    position: relative;
+    max-width: 100%;
+    overflow: hidden;
+    border-radius: 8px;
+    background: #000;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+}
+.shader-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    outline: none;
+}
+.shader-status {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    color: var(--muted-text);
+    font-size: 14px;
+    text-align: center;
+}
+.shader-status-error { color: #ffb4b4; }
+.shader-status a { color: var(--accent); }
+.shader-modal-hint {
+    margin: 10px 2px 0;
+    color: var(--muted-text);
+    font-size: 13px;
+}
+
+@media (hover: none) {
+    .shader-card:hover { -webkit-transform: none; transform: none; }
+}
+
+/* ==========================================================================
+   Tablets and phones: the sidebar becomes a wrapping top bar.
+   Submenu fly-outs are hidden — parent items link to hub pages instead.
+   ========================================================================== */
+@media (max-width: 768px) {
+    body {
+        margin-left: 0;
+        padding: 0 16px 72px;
+        padding-left: calc(16px + env(safe-area-inset-left, 0px));
+        padding-right: calc(16px + env(safe-area-inset-right, 0px));
+    }
+
+    .sidenav {
+        position: relative;
+        z-index: 1000;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        width: auto;
+        height: auto;
+        margin: 0 -16px;
+        padding: 10px 12px;
+        padding-top: calc(10px + env(safe-area-inset-top, 0px));
+        border-right: none;
+        border-bottom: 1px solid var(--panel-border);
+    }
+
+    .sidenav .brand {
+        flex: 1 0 100%;
+        margin: 0 0 8px;
+        padding: 2px 6px 10px;
+        font-size: 16px;
+    }
+    .sidenav .brand span { display: inline; margin: 0 0 0 8px; font-size: 11px; }
+
+    .sidebarLink {
+        width: auto;
+        min-height: 0;
+        margin: 0 4px 4px 0;
+        padding: 8px 12px;
+        font-size: 15px;
+    }
+    .has-submenu { margin: 0 4px 4px 0; }
+    .has-submenu > .sidebarLink { margin: 0; }
+    .has-submenu > .sidebarLink::after { display: none; }
+
+    .has-submenu .submenu,
+    .has-submenu:hover .submenu,
+    .has-submenu:focus-within .submenu {
+        display: none;
+    }
+
+    /* animated label swap relies on hover; show only the current label */
+    .sidebarLink.has-animated { height: auto; }
+    .sidebarLink.has-animated span,
+    .sidebarLink.has-animated .title-current {
+        position: static;
+        -webkit-transform: none;
+        transform: none;
+        opacity: 1;
+    }
+    .sidebarLink.has-animated .title-default { display: none; }
+
+    .sidebarLink.active,
+    .sidebarLink.active:hover {
+        box-shadow: inset 0 -2px 0 var(--accent);
+    }
+
+    header { padding-top: 28px; }
+    .main { margin-top: 14px; padding: 20px 18px; border-radius: 10px; }
+
+    .shader-grid-inner { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+    .shader-modal { padding: 10px; }
+}
+
+@media (max-width: 380px) {
+    .main { padding: 18px 14px; }
+    .shader-grid-inner { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}

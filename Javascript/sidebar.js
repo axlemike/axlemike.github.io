@@ -1,22 +1,19 @@
 (function()
 {
-    // site metadata is provided by site_meta.js (window.SITE_YEAR)
+    // site metadata and shared helpers are provided by site_meta.js
 
     function init() {
     // Mark the active sidebar or submenu link based on current filename.
-    // Prefer submenu matches (e.g. projects_github.html) over the parent Projects button.
+    // Prefer submenu matches (e.g. projects_github.html) over the parent Projects link.
     try
     {
         var path = window.location.pathname.split('/').pop();
         if (!path) path = 'index.html';
 
         // Mark top-level sidebar links active when they match the current filename.
-        // Do NOT mark submenu items as active to avoid highlighting them.
+        // Submenu parent labels are handled separately below.
         var links = document.querySelectorAll('.sidebarLink');
         links.forEach(function(a){
-            // support anchors (`href`) or non-link labels using `data-href`
-            // but skip submenu parent labels here — they are handled later so they
-            // don't become "active" simply because the parent page was visited.
             if (a.classList && a.classList.contains('sidebarLabel')) return;
             var href = a.getAttribute('href') || a.dataset.href;
             if (!href) return;
@@ -35,8 +32,8 @@
     {
         console.error('sidebar.js error', e);
     }
-    
-    // Generalized handling for submenu parents (mark parent active when a child matches)
+
+    // Generalized handling for submenu parents (mark parent active when it or a child matches)
     try {
         var submenuParents = document.querySelectorAll('.has-submenu');
         submenuParents.forEach(function(parent) {
@@ -59,6 +56,11 @@
             });
 
             var parentHref = ((parentLink.getAttribute('href') || parentLink.dataset.href) || '').split('/').pop();
+
+            // the parent's own page counts as active too
+            if (parentHref && parentHref === path) {
+                parentLink.classList.add('active');
+            }
 
             // determine if we're on a subpage for this parent
             var onSubpage = false;
@@ -89,41 +91,23 @@
                 // inject animated spans if missing
                 if (!parentLink.querySelector('.title-current')) {
                     var def = parentLink.dataset.orig || '';
-                    parentLink.innerHTML = '<span class="title-current">' + currentText + '</span>' +
-                                           '<span class="title-default">' + def + '</span>';
+                    parentLink.textContent = '';
+                    var curSpan = document.createElement('span'); curSpan.className = 'title-current'; curSpan.textContent = currentText;
+                    var defSpan = document.createElement('span'); defSpan.className = 'title-default'; defSpan.textContent = def;
+                    parentLink.appendChild(curSpan); parentLink.appendChild(defSpan);
                 } else {
                     var cur = parentLink.querySelector('.title-current'); if (cur) cur.textContent = currentText;
-                    var def2 = parentLink.dataset.orig || '';
-                    var defEl = parentLink.querySelector('.title-default'); if (defEl) defEl.textContent = def2;
+                    var defEl = parentLink.querySelector('.title-default'); if (defEl) defEl.textContent = parentLink.dataset.orig || '';
                 }
 
                 parent.addEventListener('mouseenter', function(){ parentLink.classList.add('show-default'); });
                 parent.addEventListener('mouseleave', function(){ parentLink.classList.remove('show-default'); });
-                // If the parent is clicked with a mouse, remove focus so it doesn't remain "stuck" in focus styles.
-                parentLink.addEventListener('click', function(ev){
-                    // ev.detail > 0 indicates a user mouse click; detail===0 is often keyboard-initiated click
-                    if (ev.detail && ev.detail > 0) {
-                        // remove any hover/animated classes that may stick after a mouse click
-                        parentLink.classList.remove('show-default');
-                        parentLink.classList.remove('show-projects');
-                        // if it was added accidentally, remove active state — submenu logic will re-add when appropriate
-                        parentLink.classList.remove('active');
-                        // blur after the click completes to clear :focus/:focus-within
-                        setTimeout(function(){ try { parentLink.blur(); } catch(e){} }, 0);
-
-                        // also clear focus from any element (robust fallback) and blur submenu anchors
-                        setTimeout(function(){
-                            try { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); } catch(e){}
-                            try { document.querySelectorAll('.submenu a').forEach(function(a){ try{ a.blur(); }catch(e){} }); } catch(e){}
-                        }, 0);
-                    }
-                });
             } else {
                 // not on subpage: restore original label and remove animated bits
                 if (parentLink.querySelector('.title-current')) {
                     parentLink.textContent = parentLink.dataset.orig || parentLink.textContent;
                 }
-                parentLink.classList.remove('has-animated', 'show-default', 'active');
+                parentLink.classList.remove('has-animated', 'show-default');
             }
         });
     } catch (e) {
@@ -135,12 +119,14 @@
 // Load sidebar fragment, inject it, then run init()
 function loadSidebarAndInit()
 {
-    // try to fetch sidebar.html; if it fails (file:// or network), inject a small fallback
-        var fallbackHtml = `
-    <div class="sidenav">
+    // Fallback used when fetch fails (file:// or network).
+    // Keep this in sync with sidebar.html.
+    var fallbackHtml = `
+    <nav class="sidenav" aria-label="Main navigation">
+        <a href="index.html" class="brand">Alexander Lemke<span>Graphics Engineer</span></a>
         <a href="index.html" class="sidebarLink">Home</a>
-         <div class="has-submenu">
-            <button class="sidebarLink sidebarLabel" data-href="about.html" type="button">About</button>
+        <div class="has-submenu">
+            <a href="about.html" class="sidebarLink sidebarLabel">About</a>
             <div class="submenu">
                 <a href="bio.html">Bio</a>
                 <a href="resume.html">Resume</a>
@@ -148,22 +134,31 @@ function loadSidebarAndInit()
         </div>
         <a href="blog.html" class="sidebarLink">Blog</a>
         <div class="has-submenu">
-            <button class="sidebarLink sidebarLabel" data-href="projects.html" type="button">Projects</button>
+            <a href="projects.html" class="sidebarLink sidebarLabel">Projects</a>
             <div class="submenu">
-                    <a href="gameography.html">Gameography</a>
-                    <a href="github.html">GitHub</a>
-                    <a href="shadertoys.html">Shadertoys</a>
+                <a href="gameography.html">Gameography</a>
+                <a href="github.html">GitHub</a>
+                <a href="shadertoys.html">Shadertoys</a>
             </div>
         </div>
         <div class="has-submenu">
-            <button class="sidebarLink sidebarLabel" data-href="contact.html" type="button">Contact</button>
+            <a href="contact.html" class="sidebarLink sidebarLabel">Contact</a>
             <div class="submenu">
-                    <a href="https://www.linkedin.com/in/axlemke" target="_blank" rel="noopener">LinkedIn</a>
-                    <a href="https://twitter.com/axlemke" target="_blank" rel="noopener">Twitter</a>
+                <a href="https://www.linkedin.com/in/axlemke" target="_blank" rel="noopener">LinkedIn</a>
+                <a href="https://twitter.com/axlemke" target="_blank" rel="noopener">Twitter</a>
             </div>
         </div>
-    </div>
+    </nav>
     `;
+
+    function injectSidebar(html)
+    {
+        document.querySelectorAll('.sidenav').forEach(function(el){ el.remove(); });
+        var tmp = document.createElement('div');
+        tmp.innerHTML = html.trim();
+        var newSide = tmp.firstElementChild;
+        if (newSide) document.body.insertBefore(newSide, document.body.firstChild);
+    }
 
     fetch('sidebar.html').then(function(resp)
     {
@@ -173,38 +168,18 @@ function loadSidebarAndInit()
         {
             try
             {
-                document.querySelectorAll('.sidenav').forEach(function(el){ el.remove(); });
-                var tmp = document.createElement('div');
-                tmp.innerHTML = html.trim();
-                var newSide = tmp.firstElementChild;
-                if (newSide) {
-                    document.body.insertBefore(newSide, document.body.firstChild);
-                    // Ensure the sidebar retains fixed left positioning even if external CSS
-                    // was accidentally removed or overridden on the live site.
-                    try {
-                        enforceSidebarStyles(newSide);
-                    } catch(e) { console.warn('enforceSidebarStyles failed', e); }
-                }
+                injectSidebar(html);
             }
             catch (e)
             {
                 console.warn('sidebar injection failed', e);
-                // fallback to HTML string
-                document.querySelectorAll('.sidenav').forEach(function(el){ el.remove(); });
-                var tmp2 = document.createElement('div'); tmp2.innerHTML = fallbackHtml;
-                var injected = tmp2.firstElementChild;
-                document.body.insertBefore(injected, document.body.firstChild);
-                try { enforceSidebarStyles(injected); } catch(e) { console.warn('enforceSidebarStyles failed', e); }
+                injectSidebar(fallbackHtml);
             }
         }).catch(function()
         {
             // fetch failed, inject fallback
             try {
-                document.querySelectorAll('.sidenav').forEach(function(el){ el.remove(); });
-                var tmp3 = document.createElement('div'); tmp3.innerHTML = fallbackHtml;
-                var injected2 = tmp3.firstElementChild;
-                document.body.insertBefore(injected2, document.body.firstElementChild);
-                try { enforceSidebarStyles(injected2); } catch(e) { console.warn('enforceSidebarStyles failed', e); }
+                injectSidebar(fallbackHtml);
             } catch (e) {
                 console.error('sidebar fallback injection failed', e);
             }
@@ -222,13 +197,11 @@ function injectBackgroundUI(){
         var overlay = document.createElement('div'); overlay.id = 'bg-overlay'; overlay.setAttribute('aria-hidden','true');
         var btn = document.createElement('button'); btn.id = 'bg-toggle'; btn.className = 'bg-toggle';
 
-        // read persisted preference; default to disabled
-        var enabled = localStorage.getItem('bgShaderEnabled');
-        if (enabled === null) enabled = '0';
-        var isEnabled = enabled === '1';
-        btn.textContent = isEnabled ? 'Disable background' : 'Enable background';
+        // shared preference helper from site_meta.js
+        var isEnabled = (typeof window.getBgShaderEnabled === 'function') ? window.getBgShaderEnabled() : false;
+        btn.type = 'button';
+        btn.textContent = isEnabled ? 'Background: on' : 'Background: off';
         btn.setAttribute('aria-pressed', isEnabled ? 'true' : 'false');
-
 
         // insert canvas and overlay at top of body so they sit behind the content
         // canvas first, then overlay on top of it (same order as shadertoys.html)
@@ -240,9 +213,7 @@ function injectBackgroundUI(){
         // append toggle near end of body so it's on top
         document.body.appendChild(btn);
 
-        
-
-        // lazy-load shader script if present
+        // lazy-load shader script
         var script = document.createElement('script');
         script.src = 'Javascript/background_shader.js';
         script.defer = true;
@@ -252,32 +223,6 @@ function injectBackgroundUI(){
         console.warn('injectBackgroundUI error', e);
     }
 }
-
-    // Ensure sidebar element and body margin are correctly set even when CSS is missing
-    function enforceSidebarStyles(sideEl) {
-        if (!sideEl) return;
-        // read CSS variables for widths, fall back to sensible defaults
-        var root = window.getComputedStyle(document.documentElement);
-        var w = root.getPropertyValue('--sidebar-width') || '220px';
-        var g = root.getPropertyValue('--sidebar-gutter') || '18px';
-        w = w.trim(); g = g.trim();
-        // apply inline styles to keep sidebar fixed on the left
-        sideEl.style.position = 'fixed';
-        sideEl.style.left = '0';
-        sideEl.style.top = '0';
-        sideEl.style.width = w;
-        sideEl.style.zIndex = '1000';
-        sideEl.style.backgroundColor = sideEl.style.backgroundColor || 'var(--sidebar-bg)';
-        // compute numeric margin-left for body if possible
-        function parsePx(v){ var m = (v||'').match(/(-?\d+(?:\.\d+)?)px/); return m ? parseFloat(m[1]) : NaN; }
-        var wpx = parsePx(w); var gpx = parsePx(g);
-        if (!isNaN(wpx) && !isNaN(gpx)) {
-            document.body.style.marginLeft = (wpx + gpx) + 'px';
-        } else {
-            // fallback to CSS calc using variables
-            document.body.style.marginLeft = 'calc(' + w + ' + ' + g + ')';
-        }
-    }
 
     if (document.readyState === 'loading')
     {
