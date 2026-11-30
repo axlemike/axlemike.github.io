@@ -1333,3 +1333,76 @@ html.modal-open body {
 .gh-contrib-empty {
     margin: 0;
 }
+
+/* ==========================================================================
+   Print / Save as PDF
+   ========================================================================== */
+.print-header { display: none; }
+
+@media print {
+    :root {
+        --bg: #fff;
+        --panel-bg: transparent;
+        --panel-border: #ccc;
+        --body-text: #222;
+        --muted-text: #555;
+        --heading-text: #000;
+        --accent: #1f6f7a;
+    }
+    @page { margin: 0.5in 0.6in; }
+
+    html, body, html.bg-static body {
+        background: #fff !important;
+        color-scheme: light;
+    }
+    body {
+        margin: 0;
+        padding: 0;
+        color: var(--body-text);
+        font-size: 10.5pt;
+        line-height: 1.4;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    /* Screen-only chrome */
+    .sidenav, #bg-canvas, #bg-overlay, .bg-toggle, footer, .no-print { display: none !important; }
+
+    header, main { max-width: none; }
+    header { padding: 0 0 8pt; }
+    .main {
+        margin: 0;
+        padding: 0;
+        background: none;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+    }
+    p, li, dt, dd { font-size: 10.5pt; line-height: 1.4; }
+    a { color: inherit; text-decoration: none; }
+    h1 { font-size: 20pt; }
+    h1::after { display: none; }
+    h2, h3 { break-after: avoid; }
+    li { break-inside: avoid; }
+
+    /* Name and links replace the page heading */
+    .print-header { display: block; }
+    .print-header + h1 { display: none; }
+    .print-header p { margin: 0; }
+    .print-name { color: #000; font-size: 20pt; font-weight: 700; line-height: 1.2; }
+    .print-role { color: var(--accent); font-size: 11pt; font-weight: 600; }
+    .print-links { margin-top: 2pt !important; color: var(--muted-text); font-size: 9.5pt !important; }
+
+    /* Resume */
+    .lead { font-size: 11pt; margin-bottom: 4pt; }
+    h2.resumeHeader { margin: 14pt 0 6pt; font-size: 13pt; }
+    .resume-company { margin-bottom: 10pt; padding-left: 10pt; }
+    .resume-head, .resume-title, .resume-project { break-after: avoid; }
+    .resume-company-name { font-size: 12pt; }
+    .resume-dates { font-size: 9.5pt; }
+    .resume-title { margin: 0 0 4pt; }
+    .resume-project { margin: 6pt 0 2pt; font-size: 10pt; }
+    .resume-platforms { font-size: 9pt; }
+    .resume-company li { margin-bottom: 2pt; }
+    .resume-skills { gap: 3pt 14pt; }
+}
