@@ -82,7 +82,6 @@
             multipass: bufferCount > 0,
             keyboard: !!types.keyboard || !!entry.hasKeyboard,
             mouse: passes.length ? /\biMouse\b/.test(code) : !!entry.hasMouse,
-            audio: !!(types.musicstream || types.music || types.mic),
             textured: !!(types.texture || types.cubemap)
         };
     }
@@ -207,7 +206,6 @@
         var hints = [];
         if (item.mouse) hints.push('Drag on the canvas to interact');
         if (item.keyboard) hints.push('Keyboard controls active (click the canvas first)');
-        if (item.audio) hints.push('Music isn’t played here');
         hints.push('Esc to close');
         var hint = el('p', 'shader-modal-hint', hints.join(' · '));
 
