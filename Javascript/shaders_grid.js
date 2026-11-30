@@ -273,6 +273,13 @@
     // ------------------------------------------------------------------ boot
     loadShaders().then(function (data) {
         var list = (data && data.shaders) || [];
-        renderGrid(list.map(describe).filter(function (it) { return !!it.id; }));
+        // Newest first (info.date is a Unix timestamp string); ties fall back to alphabetical
+        var items = list.map(describe).filter(function (it) { return !!it.id; });
+        items.sort(function (a, b) {
+            var da = Number((a.raw.info || {}).date) || 0;
+            var db = Number((b.raw.info || {}).date) || 0;
+            return (db - da) || a.title.localeCompare(b.title);
+        });
+        renderGrid(items);
     });
 })();

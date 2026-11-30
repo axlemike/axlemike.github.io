@@ -185,12 +185,31 @@ function loadSidebarAndInit()
         });
     }
 
+// Keep the CSS orbiting lights (#bg-overlay::before/::after) in phase across page loads,
+// like the background shader: both use the start time saved in localStorage under
+// 'bgShaderGlobalStart'. The elapsed time becomes a negative animation-delay, so each new page
+// starts the orbit where the last one left off. The value is wrapped at 2040s, the least
+// common multiple of the two ring periods (120s and 85s in style.css), so it stays small.
+function syncLightsPhase(overlay){
+    try {
+        var start = 0;
+        try { start = parseInt(window.localStorage.getItem('bgShaderGlobalStart') || '0', 10) || 0; } catch (e) {}
+        if (!start) {
+            start = Date.now();
+            try { window.localStorage.setItem('bgShaderGlobalStart', String(start)); } catch (e) {}
+        }
+        var elapsed = ((Date.now() - start) / 1000) % 2040;
+        overlay.style.setProperty('--bg-lights-elapsed', (-elapsed).toFixed(2) + 's');
+    } catch (e) { /* lights just start from 0 */ }
+}
+
 // Inject fullscreen background canvas, overlay, toggle button and load shader script
 function injectBackgroundUI(){
     if (document.getElementById('bg-canvas')) return;
     try {
         var canvas = document.createElement('canvas'); canvas.id = 'bg-canvas'; canvas.setAttribute('aria-hidden','true');
         var overlay = document.createElement('div'); overlay.id = 'bg-overlay'; overlay.setAttribute('aria-hidden','true');
+        syncLightsPhase(overlay);
         var btn = document.createElement('button'); btn.id = 'bg-toggle'; btn.className = 'bg-toggle';
 
         // shared preference helper from site_meta.js

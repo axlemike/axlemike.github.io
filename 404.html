@@ -5,8 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex">
     <!-- GitHub Pages serves this page at whatever URL was missing (e.g. /a/b/c),
-         so resolve every relative link, script and fetch from the site root. -->
-    <base href="/">
+         so resolve every relative link, script and fetch from the site root.
+         Skipped on file:// where "/" would mean the drive root and break the styles. -->
+    <script>
+        if (location.protocol !== 'file:') {
+            var b = document.createElement('base');
+            b.href = '/';
+            document.head.appendChild(b);
+        }
+    </script>
     <title>Page Not Found — Alexander Lemke</title>
     <link rel="stylesheet" href="style.css">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
