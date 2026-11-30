@@ -92,6 +92,13 @@ footer {
     margin-right: auto;
 }
 
+/* Slightly wider column for the Gameography list, to leave room for the key art */
+body.page-gameography header,
+body.page-gameography main,
+body.page-gameography footer {
+    max-width: 980px;
+}
+
 /* Wider column for the shader grid */
 body.page-wide header,
 body.page-wide main,
@@ -459,6 +466,48 @@ body:not(.using-mouse) .has-submenu:focus-within > .sidebarLink {
 #gameography h2 {
     padding-left: 12px;
     border-left: 3px solid var(--accent);
+}
+
+/* Key art banner (gameography.js): sits in the middle of the row, fades in after the title,
+   then fades down to a faint background behind the studio and year */
+/* Every row reserves the same space on the right, so the years line up whether or not a row has art */
+#gameography .game-list li {
+    padding-right: 180px; /* art length (170px in gameography.js) + small gap */
+}
+@media (max-width: 900px) {
+    /* Narrow screens: no room for the art, so the list goes back to plain rows */
+    #gameography .game-list li { padding-right: 0; }
+    #gameography .game-banner { display: none; }
+}
+.game-list li.has-banner {
+    position: relative;
+    overflow: hidden;
+}
+.game-list li.has-banner > :not(.game-banner) {
+    position: relative;
+    z-index: 1;
+}
+.game-banner {
+    /* position, size and masks are set per row by gameography.js */
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    background-repeat: no-repeat;
+    pointer-events: none;
+}
+.game-banner-bg {
+    /* faint background copy of the art, running behind the studio and year */
+    background-size: cover;
+    background-position: center;
+    filter: blur(14px) saturate(1.2);
+    opacity: 0.18;
+}
+.game-banner-fg {
+    /* kept soft so the art reads as a background element */
+    opacity: 0.5;
+    filter: saturate(0.85);
 }
 
 /* Resume */
