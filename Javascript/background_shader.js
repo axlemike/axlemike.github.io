@@ -9,6 +9,8 @@
  *  - Renders at reduced, pixel-count-capped resolution and ~30fps; pauses when hidden.
  *  - Handles context loss; falls back to a static CSS gradient when WebGL is unavailable.
  *  - prefers-reduced-motion: draws a single still frame instead of animating.
+ *  - Also draws the coloured "test point lights" that orbit the screen centre (these used to be
+ *    two huge rotating CSS layers; drawing them here costs no extra GPU memory).
  */
 (function () {
   'use strict';
@@ -61,6 +63,7 @@
     'uniform float u_angle;',  // rotation, already wrapped to [0, 2pi) on the CPU
     'uniform float u_drift;',  // grid drift, already wrapped to [0, 1)
     'uniform float u_pulse;',  // 0..1 slow breathing
+    'uniform vec2  u_orbit;',  // light ring angles (outer, inner), wrapped to [0, 2pi) on the CPU
     '',
     'const float K = 1.7320508;',     // sqrt(3)
     'const float TRI_SCALE = 3.2;',   // triangle circumradius = (2/sqrt3)/3.2 ~ 0.36 of short side
@@ -80,6 +83,18 @@
     'float edgeFn(vec2 a, vec2 b, vec2 p) { return (b.x - a.x) * (p.y - a.y) - (b.y - a.y) * (p.x - a.x); }',
     '',
     'float hash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }',
+    '',
+    // Soft point light with no hot core, matching the old CSS radial-gradient stops:
+    // full strength at the centre, 1/2 at 14% of the radius, 0.18 at 42%, 0 at the edge.
+    'float lightFalloff(float r) {',
+    '  if (r < 0.14) return mix(1.0, 0.5, r / 0.14);',
+    '  if (r < 0.42) return mix(0.5, 0.183, (r - 0.14) / 0.28);',
+    '  return mix(0.183, 0.0, clamp((r - 0.42) / 0.58, 0.0, 1.0));',
+    '}',
+    // Alpha-blend one light over the colour; pl = position of the pixel, c = light centre (vmax units)
+    'vec3 addLight(vec3 col, vec2 pl, vec2 c, float radius, vec3 rgb, float a) {',
+    '  return mix(col, rgb, a * lightFalloff(length(pl - c) / radius));',
+    '}',
     '',
     'void main() {',
     '  vec2 fc = gl_FragCoord.xy;',
@@ -132,6 +147,22 @@
     '  float vig = smoothstep(0.80, 0.15, length(vc) * 1.25);',
     '  col *= mix(0.45, 1.0, vig);',
     '',
+    // dim tint so text and cards read easily (was the CSS overlay colour)
+    '  col = mix(col, vec3(5.0, 6.0, 10.0) / 255.0, 0.28);',
+    '',
+    // test point lights: positions in units of the longer screen side (1.0 = 100vmax), y up.
+    // Outer ring of four turns clockwise once per 120s; inner pair turns the other way per 85s.
+    '  vec2 pl = (fc - 0.5 * u_res) / max(u_res.x, u_res.y);',
+    '  float ao = u_orbit.x, ai = u_orbit.y;',
+    '  const float RO = 0.345;',  // outer ring offset
+    '  const float RI = 0.21;',   // inner ring offset
+    '  col = addLight(col, pl, RO * vec2(cos(1.5708 - ao), sin(1.5708 - ao)),  0.48, vec3(80.0, 125.0, 255.0) / 255.0, 0.19);',
+    '  col = addLight(col, pl, RO * vec2(cos(3.1416 - ao), sin(3.1416 - ao)),  0.48, vec3(60.0, 210.0, 230.0) / 255.0, 0.17);',
+    '  col = addLight(col, pl, RO * vec2(cos(-1.5708 - ao), sin(-1.5708 - ao)), 0.48, vec3(70.0, 225.0, 105.0) / 255.0, 0.17);',
+    '  col = addLight(col, pl, RO * vec2(cos(-ao), sin(-ao)),                   0.48, vec3(255.0, 80.0, 70.0) / 255.0, 0.18);',
+    '  col = addLight(col, pl, RI * vec2(cos(3.1416 + ai), sin(3.1416 + ai)),  0.38, vec3(60.0, 165.0, 255.0) / 255.0, 0.17);',
+    '  col = addLight(col, pl, RI * vec2(cos(ai), sin(ai)),                    0.38, vec3(255.0, 140.0, 45.0) / 255.0, 0.17);',
+    '',
     // tiny dither to hide 8-bit banding in the dark gradient
     '  col += (hash(fc) - 0.5) / 255.0;',
     '',
@@ -143,7 +174,7 @@
   var gl = null;
   var prog = null;
   var buf = null;
-  var uRes = null, uAngle = null, uDrift = null, uPulse = null;
+  var uRes = null, uAngle = null, uDrift = null, uPulse = null, uOrbit = null;
   var contextLost = false;
   var glFailed = false;
 
@@ -188,6 +219,7 @@
     uAngle = gl.getUniformLocation(prog, 'u_angle');
     uDrift = gl.getUniformLocation(prog, 'u_drift');
     uPulse = gl.getUniformLocation(prog, 'u_pulse');
+    uOrbit = gl.getUniformLocation(prog, 'u_orbit');
     return true;
   }
 
@@ -240,6 +272,9 @@
     var angle = (t * 0.02) % TWO_PI;
     var drift = (t * 0.03) % 1.0;
     var pulse = 0.5 + 0.5 * Math.sin((t * 0.2) % TWO_PI);
+    // light rings: one turn per 120s (outer) and 85s (inner)
+    var orbitOuter = ((t % 120) / 120) * TWO_PI;
+    var orbitInner = ((t % 85) / 85) * TWO_PI;
 
     gl.useProgram(prog);
     gl.bindBuffer(gl.ARRAY_BUFFER, buf);
@@ -248,6 +283,7 @@
     gl.uniform1f(uAngle, angle);
     gl.uniform1f(uDrift, drift);
     gl.uniform1f(uPulse, pulse);
+    gl.uniform2f(uOrbit, orbitOuter, orbitInner);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
 

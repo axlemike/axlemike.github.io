@@ -716,9 +716,14 @@ h2.resumeHeader { margin-top: 32px; }
     height: 100%;
     z-index: 0;
     overflow: hidden;
-    /* Dims the animated background so text and cards read more easily */
-    background: rgba(5, 6, 10, 0.28);
     pointer-events: none;
+}
+/* The dim tint and the orbiting "test point lights" are drawn by the WebGL background shader
+   (Javascript/background_shader.js). The rules below are only a static fallback for when
+   WebGL is unavailable (html.bg-static): same tint and lights, without the rotation. */
+html.bg-static #bg-overlay {
+    /* Dims the background so text and cards read more easily */
+    background: rgba(5, 6, 10, 0.28);
 }
 /* "Test point lights": coloured lights orbiting the screen centre, like debug
    lights dropped into a scene. Each light is a soft falloff with no hot core
@@ -728,8 +733,8 @@ h2.resumeHeader { margin-top: 32px; }
    edges never show while it rotates. Positions are % of that square:
    50% is the screen centre, 23% offset is ~35vmax (outer), 14% is ~21vmax (inner).
    Colours are "r, g, b" variables so each light is easy to retint. */
-#bg-overlay::before,
-#bg-overlay::after {
+html.bg-static #bg-overlay::before,
+html.bg-static #bg-overlay::after {
     content: '';
     position: absolute;
     top: 50%;
@@ -737,14 +742,10 @@ h2.resumeHeader { margin-top: 32px; }
     width: 150vmax;
     height: 150vmax;
     margin: -75vmax 0 0 -75vmax;
-    will-change: transform;
 }
-/* Both rings read their phase from --bg-lights-elapsed, set by sidebar.js from the same
-   shared start time the background triangle uses, so the orbit doesn't restart per page.
-   (animation-delay is declared after each ring's `animation` shorthand, which would reset it.)
-   If you change a ring's period, update the 2040s wrap (their LCM) in sidebar.js too. */
+/* If you retune a light, change it in background_shader.js too (that is what most visitors see). */
 /* Outer ring: four lights, 90° apart */
-#bg-overlay::before {
+html.bg-static #bg-overlay::before {
     --red: 255, 80, 70;
     --green: 70, 225, 105;
     --cyan: 60, 210, 230;
@@ -754,26 +755,14 @@ h2.resumeHeader { margin-top: 32px; }
         radial-gradient(circle 48vmax at 50% 73%, rgba(var(--green), 0.17) 0%, rgba(var(--green), 0.085) 14%, rgba(var(--green), 0.032) 42%, rgba(var(--green), 0) 100%),
         radial-gradient(circle 48vmax at 27% 50%, rgba(var(--cyan), 0.17) 0%,  rgba(var(--cyan), 0.085) 14%,  rgba(var(--cyan), 0.032) 42%,  rgba(var(--cyan), 0) 100%),
         radial-gradient(circle 48vmax at 50% 27%, rgba(var(--blue), 0.19) 0%,  rgba(var(--blue), 0.095) 14%,  rgba(var(--blue), 0.036) 42%,  rgba(var(--blue), 0) 100%);
-    animation: bg-lights-orbit 120s linear infinite;
-    animation-delay: var(--bg-lights-elapsed, 0s);
 }
 /* Inner ring: two lights on opposite sides, turning the other way */
-#bg-overlay::after {
+html.bg-static #bg-overlay::after {
     --orange: 255, 140, 45;
     --azure: 60, 165, 255;
     background:
         radial-gradient(circle 38vmax at 64% 50%, rgba(var(--orange), 0.17) 0%, rgba(var(--orange), 0.085) 14%, rgba(var(--orange), 0.03) 42%, rgba(var(--orange), 0) 100%),
         radial-gradient(circle 38vmax at 36% 50%, rgba(var(--azure), 0.17) 0%,  rgba(var(--azure), 0.085) 14%,  rgba(var(--azure), 0.03) 42%,  rgba(var(--azure), 0) 100%);
-    animation: bg-lights-orbit 85s linear infinite reverse;
-    animation-delay: var(--bg-lights-elapsed, 0s);
-}
-@keyframes bg-lights-orbit {
-    from { transform: rotate(0deg); }
-    to   { transform: rotate(360deg); }
-}
-@media (prefers-reduced-motion: reduce) {
-    #bg-overlay::before,
-    #bg-overlay::after { animation: none; }
 }
 
 /* Static fallback when WebGL is unavailable (set by background_shader.js) */
