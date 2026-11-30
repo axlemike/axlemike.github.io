@@ -1033,3 +1033,94 @@ html.modal-open body {
         animation-duration: 0.01ms !important;
     }
 }
+
+/* ---------------------------------------------------------------- GitHub contribution calendar (github.html) */
+.gh-contrib-section {
+    margin-top: 28px;
+}
+.gh-contrib {
+    --gh-cell: 11px;
+    --gh-gap: 3px;
+    font-size: 12px;
+    color: var(--muted-text);
+}
+.gh-contrib-summary {
+    margin: 0 0 10px;
+    font-size: 14px;
+    color: var(--body-text);
+}
+.gh-contrib-summary strong {
+    color: var(--heading-text);
+}
+/* Scrolls sideways on narrow screens; the page itself never scrolls horizontally */
+.gh-contrib-scroll {
+    overflow-x: auto;
+    padding-bottom: 4px;
+}
+.gh-contrib-chart {
+    display: flex;
+    gap: 6px;
+    width: max-content;
+}
+.gh-contrib-days {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gh-gap);
+    /* line up with the grid, below the month labels */
+    padding-top: calc(var(--gh-cell) + 6px);
+}
+.gh-contrib-days span {
+    height: var(--gh-cell);
+    line-height: var(--gh-cell);
+    font-size: 10px;
+}
+.gh-contrib-months {
+    display: flex;
+    gap: var(--gh-gap);
+    height: var(--gh-cell);
+    margin-bottom: 6px;
+}
+.gh-contrib-months span {
+    width: var(--gh-cell);
+    flex: none;
+    overflow: visible;
+    white-space: nowrap;
+    font-size: 10px;
+    line-height: var(--gh-cell);
+}
+.gh-contrib-grid {
+    display: flex;
+    gap: var(--gh-gap);
+}
+.gh-contrib-week {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gh-gap);
+}
+.gh-contrib-cell {
+    display: block;
+    width: var(--gh-cell);
+    height: var(--gh-cell);
+    border-radius: 2px;
+}
+/* Levels use the site accent (teal) instead of GitHub green */
+.gh-l0 { background: rgba(255, 255, 255, 0.06); }
+.gh-l1 { background: rgba(92, 198, 214, 0.28); }
+.gh-l2 { background: rgba(92, 198, 214, 0.5); }
+.gh-l3 { background: rgba(92, 198, 214, 0.75); }
+.gh-l4 { background: var(--accent); }
+.gh-contrib-pad { background: transparent; }
+.gh-contrib-legend {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--gh-gap);
+    margin-top: 8px;
+    font-size: 11px;
+}
+.gh-contrib-legend span:first-child { margin-right: 4px; }
+.gh-contrib-legend span:last-child { margin-left: 4px; }
+.gh-contrib-legend .gh-contrib-cell { display: inline-block; }
+.gh-contrib-empty {
+    margin: 0;
+}

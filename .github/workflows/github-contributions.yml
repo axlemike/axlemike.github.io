@@ -1,0 +1,50 @@
+# Refreshes the contribution calendar shown on github.html once a week.
+# Run it by hand from the Actions tab ("Update GitHub contributions" -> Run workflow) for the first fill.
+#
+# OFF SWITCH: in the repo's Settings -> Secrets and variables -> Actions -> Variables, add
+# CONTRIBUTIONS_ENABLED = false. The job is then skipped (no fetch, no commit) until you
+# delete the variable or set it to true. No code change needed.
+# (To hide the chart on the page as well, see SHOW_CONTRIBUTIONS in Javascript/github_contributions.js.)
+name: Update GitHub contributions
+
+on:
+  schedule:
+    - cron: '17 6 * * 1'   # weekly, Mondays 06:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: github-contributions
+  cancel-in-progress: true
+
+jobs:
+  update:
+    if: ${{ vars.CONTRIBUTIONS_ENABLED != 'false' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      # Uses a personal token from the CONTRIBUTIONS_TOKEN secret if you add one (needed for
+      # private contributions to be counted), otherwise the repo's built-in token (public only).
+      - name: Fetch contribution calendar
+        env:
+          GITHUB_TOKEN: ${{ secrets.CONTRIBUTIONS_TOKEN || secrets.GITHUB_TOKEN }}
+        run: node tools/fetch_github_contributions.mjs axlemike
+
+      - name: Commit if changed
+        run: |
+          git add Javascript/github_contributions_data.js
+          if git diff --cached --quiet; then
+            echo "No changes."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Update GitHub contributions data"
+            git push
+          fi
