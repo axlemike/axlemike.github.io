@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Resume of Alexander Lemke — Senior Software Engineer with experience in C++, graphics APIs and game engine development.">
+    <meta name="description" content="Resume of Alexander Lemke — rendering engineer with 14+ years in games at Electronic Arts, Respawn Entertainment, 343 Industries and EA Tiburon.">
     <meta property="og:title" content="Resume — Alexander Lemke">
-    <meta property="og:description" content="Resume of Alexander Lemke — Senior Software Engineer with experience in C++, graphics APIs and game engine development.">
+    <meta property="og:description" content="Resume of Alexander Lemke — rendering engineer with 14+ years in games at Electronic Arts, Respawn Entertainment, 343 Industries and EA Tiburon.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://axlemike.github.io/resume.html">
     <title>Resume</title>
@@ -19,24 +19,106 @@
     </header>
 
     <main class="main">
-        <div class="resumeHeader">About</div>
-        <div class="ResumeEntry">
-            <ul>
-                <li>Team leadership and communication.</li>
-                <li>Proficient in C++, C, C#, HLSL and GLSL programming languages.</li>
-                <li>Experience with DirectX, Vulkan, GDK/XDK, Unreal, OpenGL, PIX, Razor, RenderDoc, Perforce, Git, ImGui, Bink, Scaleform/Scaleform Video, XNA, C++/CLI, Objective-C, Havok Vision Engine, Unity, iOS, LUA/Swig, 68000 assembly, MYSQL and Python.</li>
-            </ul>
-        </div>
+        <p class="lead">Rendering engineer with 14+ years in games. Currently at Electronic Arts, previously at Respawn Entertainment, 343 Industries and EA Tiburon.</p>
+        <p class="resume-note">Full history on <a href="https://www.linkedin.com/in/axlemke" target="_blank" rel="noopener">LinkedIn</a>.</p>
 
-        <div class="resumeHeader">Experience</div>
-        <div class="ResumeEntry">
+        <h2 class="resumeHeader">Experience</h2>
+
+        <section class="resume-company">
+            <div class="resume-head">
+                <h3 class="resume-company-name">Electronic Arts</h3>
+                <span class="resume-dates">Jun 2025 – Present</span>
+            </div>
+            <p class="resume-title">Senior Software Engineer</p>
+            <p class="resume-project">Rendering Frontend Team <span class="resume-platforms">PC · PS5 · Xbox Series</span></p>
             <ul>
-                <li>Electronic Arts — Senior Software Engineer, Frostbite Rendering (current)</li>
-                <li>Respawn Entertainment</li>
-                <li>343 Industries</li>
-                <li>EA Tiburon</li>
+                <li>Prototyping a dynamic sky visibility system to help with indoor/outdoor global illumination blending and weather effects.</li>
+                <li>Part of a central team improving rendering and the Frostbite engine, and helping game teams with debugging, performance, long-term engine requests and reducing rendering divergence between Frostbite and the sports titles.</li>
+                <li>Made debug probe visualization faster by moving it to ExecuteIndirect with GPU frustum culling.</li>
+                <li>Added schematic scripting support and pipeline logic to improve artist workflows.</li>
+                <li>Set up simulation-thread callbacks for when dynamic global illumination updates complete.</li>
             </ul>
-        </div>
+        </section>
+
+        <section class="resume-company">
+            <div class="resume-head">
+                <h3 class="resume-company-name">Respawn Entertainment</h3>
+                <span class="resume-dates">Sep 2022 – Jun 2025</span>
+            </div>
+            <p class="resume-title">Staff Software Engineer</p>
+
+            <p class="resume-project">Cancelled Unannounced Incubation Project · ReSource Engine <span class="resume-platforms">PC · Mar 2024 – Apr 2025</span></p>
+            <ul>
+                <li>Integrated level editor, Maya tool and other tool and engine updates from other projects into our codebase.</li>
+                <li>Improved level designer and artist workflows with custom ImGui menus, launch arguments and numerous bug fixes.</li>
+                <li>Updated lighting to use physical units, improved the live authoring experience and explored improvements to our global illumination system.</li>
+                <li>Mentored engineers through one-on-ones and helped encourage junior engineers to speak up in meetings.</li>
+            </ul>
+
+            <p class="resume-project">Cancelled Star Wars FPS · Unreal Engine <span class="resume-platforms">PC · PS5 · Xbox Series · Sep 2022 – Feb 2024</span></p>
+            <ul>
+                <li>Set up the post-process pipeline and rendering for highlighting objects and static geometry, by extending Nanite, for gameplay and accessibility features.</li>
+                <li>Added debug views, stat tracking and several ImGui menus to make investigation easier.</li>
+                <li>Set up microshadowing to give artists more control and flexibility.</li>
+                <li>Helped with stability and performance by investigating issues and optimizing as needed.</li>
+                <li>Helped with Unreal Engine version integrations: merging, resolving compile and linker errors, and forwarding other issues to area owners.</li>
+                <li>Helped with interviewing and reviewing take-home tests, and mentored an intern.</li>
+            </ul>
+        </section>
+
+        <section class="resume-company">
+            <div class="resume-head">
+                <h3 class="resume-company-name">343 Industries</h3>
+                <span class="resume-dates">Aug 2017 – Sep 2022</span>
+            </div>
+            <p class="resume-title">Senior Software Engineer</p>
+            <p class="resume-project">Halo Infinite · Slipspace Engine <span class="resume-platforms">PC · Xbox One · Xbox Series</span></p>
+            <ul>
+                <li>Led the graphics subteam for characters, vehicles and weapons: led other engineers, set timelines for tasks and goals, worked with the art team toward their customization goals and helped manage external contractors.</li>
+                <li>Implemented the layered coating material system, which lets artists build a final material from premade layers, and extended it to support Forge objects.</li>
+                <li>Set up render-only objects for customization attachments and helped maintain art tools.</li>
+                <li>Set up eye shading for cinematics with iris refraction, fake caustics and additional customization features.</li>
+                <li>Updated dynamic decals to use a clustering approach, for better performance and to avoid clipping issues.</li>
+                <li>Updated existing static decals during the engine's transition from forward to deferred rendering.</li>
+                <li>Implemented wetness options for environment surfaces: albedo darkening, puddling and tiled directional flow maps.</li>
+                <li>Added scalability features to the existing virtual texturing system.</li>
+                <li>Helped hook rendering paths into the texture and mesh streaming systems, set up async compute for certain effects and assisted with the DX11 to DX12 port.</li>
+                <li>Helped with general performance, stability and code usability, including tracking down TDRs.</li>
+            </ul>
+        </section>
+
+        <section class="resume-company">
+            <div class="resume-head">
+                <h3 class="resume-company-name">Electronic Arts Tiburon</h3>
+                <span class="resume-dates">Sep 2012 – Aug 2017</span>
+            </div>
+            <p class="resume-title">Software Engineer 2</p>
+            <p class="resume-project">NBA Live 14, 15, 16 &amp; 18 · Ignite Engine <span class="resume-platforms">PS4 · Xbox One</span></p>
+            <ul>
+                <li>Worked with the UI, art and design teams to deliver the create-a-player feature set, owning hair wrap deformers, texture compositing and runtime GameFaceHD rendering.</li>
+                <li>Improved macro ambient occlusion between characters using compute shader screen space binning.</li>
+                <li>Implemented stadium visual and performance improvements, including ribbon board light baking and lens flares.</li>
+                <li>Expanded the planar reflection system to support multiple reflectors.</li>
+                <li>Sped up artist iteration by implementing shader/texture reloading and redesigning how assets were designed and organized.</li>
+                <li>Set up runtime support for driving player clothing and gear colors from a database.</li>
+                <li>Managed releases of GameChanger, our asset management and cooking system, for the NBA Live team.</li>
+                <li>Assisted with the initial port of the NBA Live codebase to Xbox One and PS4.</li>
+            </ul>
+        </section>
+
+        <h2 class="resumeHeader">Skills</h2>
+        <dl class="resume-skills">
+            <dt>Languages</dt>
+            <dd>C++, C, C#, HLSL, GLSL, Python, Lua, Objective-C, C++/CLI, MySQL, 68000 assembly</dd>
+            <dt>Graphics &amp; platforms</dt>
+            <dd>DirectX, Vulkan, OpenGL, GDK/XDK, iOS</dd>
+            <dt>Engines</dt>
+            <dd>Frostbite, Slipspace, ReSource, Ignite, Unreal Engine, Unity, Havok Vision Engine, XNA</dd>
+            <dt>Tools &amp; libraries</dt>
+            <dd>PIX, Razor, RenderDoc, Perforce, Git, ImGui, Bink, Scaleform/Scaleform Video, Lua/SWIG</dd>
+            <dt>Other</dt>
+            <dd>Team leadership and communication</dd>
+        </dl>
     </main>
 
     <footer>

@@ -481,6 +481,86 @@ body:not(.using-mouse) .has-submenu:focus-within > .sidebarLink {
 .ResumeEntry li {
     margin-bottom: 8px;
 }
+h2.resumeHeader { margin-top: 32px; }
+.resume-note {
+    margin-top: -4px;
+    color: var(--muted-text);
+    font-size: 14px;
+}
+
+/* One employer: name + dates, title + location, then project blocks with bullets */
+.resume-company {
+    margin: 0 0 28px;
+    padding-left: 14px;
+    border-left: 1px solid var(--panel-border);
+}
+.resume-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 2px 12px;
+}
+.resume-company-name {
+    margin: 0;
+    color: var(--heading-text);
+    font-size: 18px;
+    font-weight: 650;
+    line-height: 1.3;
+}
+.resume-dates {
+    color: var(--muted-text);
+    font-size: 13px;
+    white-space: nowrap;
+}
+.resume-title {
+    margin: 2px 0 10px;
+    color: var(--heading-text);
+    font-weight: 600;
+}
+.resume-where {
+    color: var(--muted-text);
+    font-weight: 400;
+    font-size: 14px;
+}
+.resume-project {
+    margin: 12px 0 4px;
+    color: var(--accent);
+    font-size: 14px;
+    font-weight: 600;
+}
+.resume-platforms {
+    margin-left: 6px;
+    color: var(--muted-text);
+    font-size: 12px;
+    font-weight: 400;
+}
+.resume-company ul {
+    margin: 4px 0 0;
+    padding-left: 1.2em;
+}
+.resume-company li {
+    margin-bottom: 6px;
+}
+
+/* Skills: label / value rows */
+.resume-skills {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 8px 18px;
+    margin: 0;
+}
+.resume-skills dt {
+    color: var(--heading-text);
+    font-weight: 600;
+}
+.resume-skills dd {
+    margin: 0;
+}
+@media (max-width: 560px) {
+    .resume-skills { grid-template-columns: 1fr; gap: 2px; }
+    .resume-skills dd { margin-bottom: 10px; }
+}
 
 
 /* ==========================================================================
@@ -1047,6 +1127,30 @@ html.modal-open body {
         transition-duration: 0.01ms !important;
         animation-duration: 0.01ms !important;
     }
+}
+
+/* ---------------------------------------------------------------- Personal engine section (github.html) */
+.engine-section {
+    margin-top: 28px;
+}
+.engine-tech {
+    margin: -4px 0 10px;
+    color: var(--accent);
+    font-size: 13px;
+}
+.engine-section ul {
+    padding-left: 1.2em;
+}
+.engine-section li {
+    margin-bottom: 6px;
+}
+.engine-section li strong {
+    color: var(--heading-text);
+    font-weight: 600;
+}
+.engine-note {
+    color: var(--muted-text);
+    font-size: 14px;
 }
 
 /* ---------------------------------------------------------------- GitHub contribution calendar (github.html) */

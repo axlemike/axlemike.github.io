@@ -22,6 +22,24 @@
         <p>My open source work and experiments live on GitHub:</p>
         <p><a href="https://github.com/axlemike" target="_blank" rel="noopener">github.com/axlemike</a></p>
 
+        <section class="engine-section" aria-labelledby="engine-title">
+            <h2 id="engine-title">Personal Game Engine</h2>
+            <p class="engine-tech">C++20 · DirectX 12 · Vulkan · HLSL (SM 6.6, DXC) · ImGui · USD</p>
+            <p>A bindless DirectX 12 and Vulkan engine I build in my own time, used as a testbed for modern GPU-driven rendering techniques.</p>
+            <ul>
+                <li><strong>GPU-driven rendering:</strong> GPU culling with Hi-Z occlusion, feeding mesh and amplification shaders or indirect draws on both APIs, with meshlet geometry.</li>
+                <li><strong>Render paths:</strong> Clustered Forward+, Deferred and Visibility Buffer.</li>
+                <li><strong>Raytracing:</strong> reflections, sun shadows with spatial and temporal denoising, a reference path tracer and a GPU lightmap baker.</li>
+                <li><strong>Lighting and effects:</strong> cascaded and atlased shadow maps, lightmaps and SH probes, IBL, SSR, SSAO, area lights, physically based atmosphere, volumetric fog, water and terrain.</li>
+                <li><strong>Post-processing:</strong> bloom, depth of field, auto exposure and tone mapping.</li>
+                <li><strong>Editor:</strong> ImGui-based, with a docking layout, an inspector for editing object properties, a level outliner, transform gizmos, undo/redo, and terrain sculpting and foliage painting tools.</li>
+                <li><strong>AI:</strong> navigation mesh generation with Recast and pathfinding with Detour, with path following and steering for navigation agents.</li>
+                <li><strong>Assets:</strong> USD asset pipeline built on open-source libraries, an asset manager and DirectStorage loading.</li>
+                <li><strong>Systems:</strong> multithreaded job system with job priorities, and basic physics and collision using BVH, quadtree and octree acceleration structures.</li>
+            </ul>
+            <p class="engine-note">The repository is private, but I'm happy to walk through the code on request.</p>
+        </section>
+
         <section class="gh-contrib-section" aria-labelledby="gh-contrib-title">
             <h2 id="gh-contrib-title">Contributions</h2>
             <div id="gh-contrib" class="gh-contrib"></div>
