@@ -61,6 +61,8 @@ html {
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
     background-color: var(--bg);
+    /* Dark native UI: scrollbars, form controls */
+    color-scheme: dark;
 }
 
 body {
@@ -1052,11 +1054,38 @@ html.modal-open body {
     margin-top: 28px;
 }
 .gh-contrib {
-    --gh-cell: 11px;
     --gh-gap: 3px;
     font-size: 12px;
     color: var(--muted-text);
 }
+
+/* Year picker: "Last year", 2026, 2025, ... */
+.gh-contrib-years {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 0 14px;
+}
+.gh-contrib-year {
+    padding: 5px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--body-text);
+    font: 500 13px/1.2 var(--font-ui);
+    cursor: pointer;
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+.gh-contrib-year:hover {
+    border-color: rgba(92, 198, 214, 0.6);
+    color: #ffffff;
+}
+.gh-contrib-year[aria-pressed="true"] {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: #ffffff;
+}
+
 .gh-contrib-summary {
     margin: 0 0 10px;
     font-size: 14px;
@@ -1065,55 +1094,75 @@ html.modal-open body {
 .gh-contrib-summary strong {
     color: var(--heading-text);
 }
-/* Scrolls sideways on narrow screens; the page itself never scrolls horizontally */
+.gh-contrib-alltime {
+    color: var(--muted-text);
+}
+
+/* The chart fills the panel width (squares scale with it). Below its min-width
+   (set inline by the script, ~10px per week) it scrolls sideways instead of
+   squashing; that only happens on phones. */
 .gh-contrib-scroll {
     overflow-x: auto;
-    padding-bottom: 4px;
+    padding-bottom: 6px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
 }
+.gh-contrib-scroll::-webkit-scrollbar { height: 6px; }
+.gh-contrib-scroll::-webkit-scrollbar-track { background: transparent; }
+.gh-contrib-scroll::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.18);
+    border-radius: 3px;
+}
+.gh-contrib-scroll::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.3); }
+
 .gh-contrib-chart {
-    display: flex;
-    gap: 6px;
-    width: max-content;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-rows: auto auto;
+    column-gap: 6px;
+    row-gap: 4px;
 }
-.gh-contrib-days {
-    display: flex;
-    flex-direction: column;
-    gap: var(--gh-gap);
-    /* line up with the grid, below the month labels */
-    padding-top: calc(var(--gh-cell) + 6px);
-}
-.gh-contrib-days span {
-    height: var(--gh-cell);
-    line-height: var(--gh-cell);
-    font-size: 10px;
+.gh-contrib-months,
+.gh-contrib-grid {
+    display: grid;
+    column-gap: var(--gh-gap);
+    /* grid-template-columns: repeat(<weeks>, 1fr) is set by the script */
 }
 .gh-contrib-months {
-    display: flex;
-    gap: var(--gh-gap);
-    height: var(--gh-cell);
-    margin-bottom: 6px;
+    grid-column: 2;
+    grid-row: 1;
+    height: 14px;
+    font-size: 10px;
+    line-height: 14px;
 }
 .gh-contrib-months span {
-    width: var(--gh-cell);
-    flex: none;
+    min-width: 0;
     overflow: visible;
     white-space: nowrap;
+}
+.gh-contrib-days {
+    grid-column: 1;
+    grid-row: 2;
+    display: grid;
+    grid-template-rows: repeat(7, 1fr);
+    row-gap: var(--gh-gap);
     font-size: 10px;
-    line-height: var(--gh-cell);
+}
+.gh-contrib-days span {
+    display: flex;
+    align-items: center;
+    line-height: 1;
 }
 .gh-contrib-grid {
-    display: flex;
-    gap: var(--gh-gap);
-}
-.gh-contrib-week {
-    display: flex;
-    flex-direction: column;
-    gap: var(--gh-gap);
+    grid-column: 2;
+    grid-row: 2;
+    grid-template-rows: repeat(7, auto);
+    row-gap: var(--gh-gap);
 }
 .gh-contrib-cell {
     display: block;
-    width: var(--gh-cell);
-    height: var(--gh-cell);
+    width: 100%;
+    aspect-ratio: 1 / 1;
     border-radius: 2px;
 }
 /* Levels use the site accent (teal) instead of GitHub green */
@@ -1122,7 +1171,7 @@ html.modal-open body {
 .gh-l2 { background: rgba(92, 198, 214, 0.5); }
 .gh-l3 { background: rgba(92, 198, 214, 0.75); }
 .gh-l4 { background: var(--accent); }
-.gh-contrib-pad { background: transparent; }
+
 .gh-contrib-legend {
     display: flex;
     align-items: center;
@@ -1133,7 +1182,11 @@ html.modal-open body {
 }
 .gh-contrib-legend span:first-child { margin-right: 4px; }
 .gh-contrib-legend span:last-child { margin-left: 4px; }
-.gh-contrib-legend .gh-contrib-cell { display: inline-block; }
+.gh-contrib-legend .gh-contrib-cell {
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+}
 .gh-contrib-empty {
     margin: 0;
 }
