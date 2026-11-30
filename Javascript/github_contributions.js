@@ -43,7 +43,11 @@
     var years = [];
     if (data && data.years && data.years.length) years = data.years;
     else if (data && data.weeks && data.weeks.length) years = [{ key: 'last', label: 'Last year', total: data.total, weeks: data.weeks }];
-    years = years.filter(function (y) { return y && y.weeks && y.weeks.length; });
+    // Drop calendar years with no contributions so they aren't offered as choices
+    // (the rolling "Last year" view is always kept).
+    years = years.filter(function (y) {
+        return y && y.weeks && y.weeks.length && (y.key === 'last' || y.total > 0);
+    });
 
     if (!years.length) {
         root.innerHTML = '';
