@@ -947,7 +947,8 @@ html.modal-open body {
 
 /* ==========================================================================
    Tablets and phones: the sidebar becomes a wrapping top bar.
-   Submenu fly-outs are hidden — parent items link to hub pages instead.
+   Fly-outs don't work with touch, so the menu is flattened: every submenu
+   link is shown as its own tab and the About / Projects parent labels are hidden.
    ========================================================================== */
 @media (max-width: 768px) {
     body {
@@ -987,29 +988,41 @@ html.modal-open body {
         padding: 8px 12px;
         font-size: 15px;
     }
-    .has-submenu { margin: 0 4px 4px 0; }
-    .has-submenu > .sidebarLink { margin: 0; }
-    .has-submenu > .sidebarLink::after { display: none; }
-
+    /* Flatten the menu: the wrappers drop out of layout so their links
+       become siblings of Home / Blog and wrap together as tabs. */
+    .has-submenu,
     .has-submenu .submenu,
     .has-submenu:hover .submenu,
     .has-submenu:focus-within .submenu {
-        display: none;
+        display: contents;
+    }
+    .has-submenu > .sidebarLink { display: none; }
+
+    /* Submenu links styled like the top-level tabs */
+    .submenu a,
+    .submenu a:visited {
+        display: flex;
+        align-items: center;
+        margin: 0 4px 4px 0;
+        padding: 8px 12px;
+        border-radius: 8px;
+        color: var(--sidebar-text);
+        font-size: 15px;
+        font-weight: 500;
+    }
+    .submenu a:hover,
+    .submenu a:focus {
+        background-color: var(--sidebar-hover-bg);
+        color: var(--sidebar-hover-text);
     }
 
-    /* animated label swap relies on hover; show only the current label */
-    .sidebarLink.has-animated { height: auto; }
-    .sidebarLink.has-animated span,
-    .sidebarLink.has-animated .title-current {
-        position: static;
-        -webkit-transform: none;
-        transform: none;
-        opacity: 1;
-    }
-    .sidebarLink.has-animated .title-default { display: none; }
-
+    /* Current page (sidebar.js sets aria-current on the matching link) */
     .sidebarLink.active,
-    .sidebarLink.active:hover {
+    .sidebarLink.active:hover,
+    .submenu a[aria-current="page"],
+    .submenu a[aria-current="page"]:hover {
+        background-color: var(--sidebar-active-bg);
+        color: var(--sidebar-active-text);
         box-shadow: inset 0 -2px 0 var(--accent);
     }
 

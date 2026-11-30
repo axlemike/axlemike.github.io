@@ -27,6 +27,16 @@
 
         // Ensure submenu items never carry an active class (clear any leftover state)
         document.querySelectorAll('.submenu a.active').forEach(function(a){ a.classList.remove('active'); });
+
+        // Mark the link for this page with aria-current (screen readers announce it, and the
+        // flattened mobile menu highlights it, since submenu links never get .active).
+        document.querySelectorAll('.sidenav a').forEach(function(a){
+            if (a.classList.contains('brand')) return;
+            var href = a.getAttribute('href') || '';
+            if (/^https?:/i.test(href)) return;
+            if (href.split('/').pop() === path) a.setAttribute('aria-current', 'page');
+            else a.removeAttribute('aria-current');
+        });
     }
     catch (e)
     {
@@ -126,7 +136,7 @@ function loadSidebarAndInit()
         <a href="index.html" class="brand">Alexander Lemke<span>Graphics Engineer</span></a>
         <a href="index.html" class="sidebarLink">Home</a>
         <div class="has-submenu">
-          <a href="bio.html" class="sidebarLink sidebarLabel">About</a>
+          <a href="about.html" class="sidebarLink sidebarLabel">About</a>
           <div class="submenu">
             <a href="bio.html">Bio</a>
             <a href="resume.html">Resume</a>
