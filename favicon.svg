@@ -1,4 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="12" fill="#111111"/>
-  <path d="M32 13 L53 49 H11 Z" fill="none" stroke="#9a9a9a" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Lit sphere: teal shading with a highlight at the top left -->
+  <defs>
+    <radialGradient id="g" cx="38%" cy="34%" r="70%">
+      <stop offset="0" stop-color="#e8fbff"/>
+      <stop offset=".18" stop-color="#7fdbe8"/>
+      <stop offset=".6" stop-color="#2a8796"/>
+      <stop offset="1" stop-color="#0c2a30"/>
+    </radialGradient>
+  </defs>
+  <rect width="64" height="64" rx="12" fill="#111318"/>
+  <circle cx="32" cy="33" r="20" fill="url(#g)"/>
 </svg>

@@ -48,15 +48,15 @@
         var len = Math.min(MAX_LEN, W - areaL);
         var start = W - len;
         var end = start + len;
-        // Phone: the studio/year wrapped under the title, or there is no room left on the line
+        // No art when the studio/year wrapped under the title or there is no room left on the line
         var wrapped = metaBox.top - titleBox.top > 6 || len < MIN_ROOM;
+        row.bg.style.display = row.fg.style.display = wrapped ? 'none' : '';
+        if (wrapped) return;
 
         // Background layer: a soft wash of the art's colours behind it
-        var bgL = wrapped ? 0 : start, bgR = wrapped ? W : end;
-        row.bg.style.left = px(bgL);
-        row.bg.style.width = px(bgR - bgL);
-        setMask(row.bg, wrapped ? '' : 'linear-gradient(to right, transparent 0, #000 55%, #000 100%)');
-        if (wrapped) { row.fg.style.display = 'none'; return; }
+        row.bg.style.left = px(start);
+        row.bg.style.width = px(len);
+        setMask(row.bg, 'linear-gradient(to right, transparent 0, #000 55%, #000 100%)');
 
         // Feature layer: focus area fitted into the middle of that space
         var coreL = start + FADE * 0.5;

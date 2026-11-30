@@ -133,7 +133,7 @@ function loadSidebarAndInit()
     // Keep this in sync with sidebar.html.
     var fallbackHtml = `
     <nav class="sidenav" aria-label="Main navigation">
-        <a href="index.html" class="brand">Alexander Lemke<span>Graphics Engineer</span></a>
+        <a href="index.html" class="brand">Alexander Lemke<span>Graphics &amp; Engine Programmer</span></a>
         <a href="index.html" class="sidebarLink">Home</a>
         <div class="has-submenu">
           <a href="about.html" class="sidebarLink sidebarLabel">About</a>

@@ -3,4 +3,4 @@ Allow: /
 Disallow: /archive/
 Disallow: /tools/
 
-Sitemap: https://axlemike.github.io/sitemap.xml
+Sitemap: https://www.alexlemke.com/sitemap.xml
