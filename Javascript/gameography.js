@@ -77,8 +77,11 @@
         row.fg.style.display = '';
         row.fg.style.left = px(l);
         row.fg.style.width = px(r - l);
-        row.fg.style.backgroundSize = px(iw) + ' ' + px(ih);
-        row.fg.style.backgroundPosition = px(ix - l) + ' ' + px(iy);
+        // The banner file is only the crop of the original (tools/build_banners.py); place it where that part
+        // of the full iw x ih image would be
+        var c = row.crop;
+        row.fg.style.backgroundSize = px((c[2] - c[0]) * iw) + ' ' + px((c[3] - c[1]) * ih);
+        row.fg.style.backgroundPosition = px(ix + c[0] * iw - l) + ' ' + px(iy + c[1] * ih);
 
         // Soft fade in from the dark row, reaching full strength around the middle; no fade on the right
         setMask(row.fg, 'linear-gradient(to right, transparent 0, rgba(0,0,0,0.35) 25%, #000 50%, #000 100%)');
@@ -106,7 +109,8 @@
         li.classList.add('has-banner');
 
         rows.push({ li: li, bg: bg, fg: fg, title: title, meta: meta,
-                    focus: entry.focus || [0.25, 0.25, 0.75, 0.75], aspect: entry.aspect || 16 / 9 });
+                    focus: entry.focus || [0.25, 0.25, 0.75, 0.75], aspect: entry.aspect || 16 / 9,
+                    crop: entry.crop || [0, 0, 1, 1] });
     });
 
     if (!rows.length) return;

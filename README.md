@@ -20,3 +20,13 @@ After updating the JSON or media, regenerate the file:// bundles and previews (N
     node tools/capture_previews.mjs <id> ...   # just some
 
 Per-shader capture times live in `OVERRIDES` at the top of the script.
+
+## Gameography banners
+- `images/gameography/banners/source/` — full-size original key art (not loaded by the page).
+- `images/gameography/banners/*.webp` — the banners the page loads: each is cropped to the band of its original a row can
+  actually show, and sized for 2x screens. Listed in `Javascript/gameography_art.js`, whose `crop` values are written by the script.
+- `images/gameography/banners/source/CROPS.md` — reference of the area (position and size) cropped from each original.
+
+After adding or changing art (or a `focus` value, or the banner sizes in `gameography.js`), rebuild the banners (Python 3, `pip install pillow`):
+
+    python tools/build_banners.py
