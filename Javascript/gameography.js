@@ -1,129 +1,159 @@
 /* gameography.js
-   Adds key art to rows of the Gameography list. The CSS reserves space at the right end of each
-   row (after the studio and year); the art starts after the year, fading in, and runs to the right end of the row in two layers:
+   Adds key art to the rows of the Gameography list. style.css reserves space at the right end of
+   each row, after the studio and year; the art fills that space in two layers:
    - a soft, blurred wash of the art's colours, and
-   - the featured part of the art (logo or character), sharp, fading in and out at its edges.
+   - the featured part of the art (logo or character), sharp, fading in from the left.
    Art comes from window.GAMEOGRAPHY_ART (Javascript/gameography_art.js); rows without art are
-   left exactly as they are. ES5 only.
+   left as they are. tools/build_banners.py mirrors layoutRow(), so keep the two in step.
+   ES5 only.
 */
 (function () {
     'use strict';
 
     var ART = window.GAMEOGRAPHY_ART || {};
-    var GAP = 8;         // px between the year and where the art starts
-    var MAX_LEN = 170;   // px; the art is never longer than this (it sits at the right end of the row)
-    var FADE = 36;       // px the art takes to fade in / out
-    var MIN_ROOM = 72;   // px; with less room than this after the year (e.g. phones), only a faint wash is shown
+    var YEAR_GAP = 8;            // px between the year and where the art can start
+    var MAX_ART_LENGTH = 170;    // px; the art is never longer than this
+    var FADE_LENGTH = 36;        // px the art takes to fade in
+    var MIN_ART_LENGTH = 72;     // px; with less room than this after the year, no art is shown
+    var MIN_VISIBLE_LENGTH = 40; // px; a feature layer narrower than this is hidden
 
     var rows = [];
 
-    function textRight(el, origin) {
-        // Right edge of the actual text (the title span itself stretches to fill the row)
-        var r = el.getBoundingClientRect();
-        if (document.createRange) {
-            var range = document.createRange();
-            range.selectNodeContents(el);
-            r = range.getBoundingClientRect();
+    function toPixels(value) {
+        return Math.round(value) + 'px';
+    }
+
+    function setMask(element, mask) {
+        element.style.webkitMaskImage = mask;
+        element.style.maskImage = mask;
+    }
+
+    function layoutRow(row) {
+        var rowBox = row.listItem.getBoundingClientRect();
+        var rowWidth = rowBox.width;
+        var rowHeight = rowBox.height;
+        if ((rowWidth === 0) || (rowHeight === 0)) {
+            return;
         }
-        return r.right - origin.left;
-    }
+        var focus = row.focus;
+        var aspect = row.aspect;
 
-    function px(n) { return Math.round(n) + 'px'; }
-
-    function setMask(el, mask) {
-        el.style.webkitMaskImage = mask;
-        el.style.maskImage = mask;
-    }
-
-    function layout(row) {
-        var box = row.li.getBoundingClientRect();
-        var W = box.width, H = box.height;
-        if (!W || !H) return;
-        var f = row.focus, aspect = row.aspect;
-
-        // The art sits at the right end of the row, after the year
         var metaBox = row.meta.getBoundingClientRect();
         var titleBox = row.title.getBoundingClientRect();
-        var areaL = metaBox.right - box.left + GAP;
-        var len = Math.min(MAX_LEN, W - areaL);
-        var start = W - len;
-        var end = start + len;
-        // No art when the studio/year wrapped under the title or there is no room left on the line
-        var wrapped = metaBox.top - titleBox.top > 6 || len < MIN_ROOM;
-        row.bg.style.display = row.fg.style.display = wrapped ? 'none' : '';
-        if (wrapped) return;
+        var areaLeft = metaBox.right - rowBox.left + YEAR_GAP;
+        var artLength = Math.min(MAX_ART_LENGTH, rowWidth - areaLeft);
+        var artStart = rowWidth - artLength;
+        var artEnd = artStart + artLength;
 
-        // Background layer: a soft wash of the art's colours behind it
-        row.bg.style.left = px(start);
-        row.bg.style.width = px(len);
-        setMask(row.bg, 'linear-gradient(to right, transparent 0, #000 55%, #000 100%)');
+        // No art when the studio and year wrapped under the title, or there is no room left
+        var metaWrapped = (metaBox.top - titleBox.top) > 6;
+        var hidden = metaWrapped || (artLength < MIN_ART_LENGTH);
+        row.background.style.display = hidden ? 'none' : '';
+        row.feature.style.display = hidden ? 'none' : '';
+        if (hidden) {
+            return;
+        }
 
-        // Feature layer: focus area fitted into the middle of that space
-        var coreL = start + FADE * 0.5;
-        var coreR = end - 4;
-        var cw = coreR - coreL;
-        var fw = Math.max(0.01, f[2] - f[0]), fh = Math.max(0.01, f[3] - f[1]);
-        var iw = Math.min((cw * 0.8) / fw, (H * 0.94 * aspect) / fh);
-        iw = Math.max(iw, H * aspect); // always fill the row height
-        var ih = iw / aspect;
+        row.background.style.left = toPixels(artStart);
+        row.background.style.width = toPixels(artLength);
+        setMask(row.background, 'linear-gradient(to right, transparent 0, #000 55%, #000 100%)');
 
-        var ix = (coreL + coreR) / 2 - ((f[0] + f[2]) / 2) * iw;
-        var iy = H / 2 - ((f[1] + f[3]) / 2) * ih;
-        iy = Math.min(0, Math.max(H - ih, iy));
-        if (ix + iw < end) ix = end - iw; // always reach the right end of the row
+        // Fit the focus area into the middle of the art space, always filling the row height
+        var coreLeft = artStart + (FADE_LENGTH * 0.5);
+        var coreRight = artEnd - 4;
+        var coreWidth = coreRight - coreLeft;
+        var focusWidth = Math.max(0.01, focus[2] - focus[0]);
+        var focusHeight = Math.max(0.01, focus[3] - focus[1]);
+        var imageWidth = Math.min((coreWidth * 0.8) / focusWidth, (rowHeight * 0.94 * aspect) / focusHeight);
+        imageWidth = Math.max(imageWidth, rowHeight * aspect);
+        var imageHeight = imageWidth / aspect;
 
-        var l = Math.max(start, ix), r = Math.min(end, ix + iw);
-        if (r - l < 40) { row.fg.style.display = 'none'; return; }
-        row.fg.style.display = '';
-        row.fg.style.left = px(l);
-        row.fg.style.width = px(r - l);
-        // The banner file is only the crop of the original (tools/build_banners.py); place it where that part
-        // of the full iw x ih image would be
-        var c = row.crop;
-        row.fg.style.backgroundSize = px((c[2] - c[0]) * iw) + ' ' + px((c[3] - c[1]) * ih);
-        row.fg.style.backgroundPosition = px(ix + c[0] * iw - l) + ' ' + px(iy + c[1] * ih);
+        var imageX = ((coreLeft + coreRight) / 2) - (((focus[0] + focus[2]) / 2) * imageWidth);
+        var imageY = (rowHeight / 2) - (((focus[1] + focus[3]) / 2) * imageHeight);
+        imageY = Math.min(0, Math.max(rowHeight - imageHeight, imageY));
+        if ((imageX + imageWidth) < artEnd) {
+            imageX = artEnd - imageWidth;
+        }
 
-        // Soft fade in from the dark row, reaching full strength around the middle; no fade on the right
-        setMask(row.fg, 'linear-gradient(to right, transparent 0, rgba(0,0,0,0.35) 25%, #000 50%, #000 100%)');
+        var visibleLeft = Math.max(artStart, imageX);
+        var visibleRight = Math.min(artEnd, imageX + imageWidth);
+        if ((visibleRight - visibleLeft) < MIN_VISIBLE_LENGTH) {
+            row.feature.style.display = 'none';
+            return;
+        }
+        row.feature.style.left = toPixels(visibleLeft);
+        row.feature.style.width = toPixels(visibleRight - visibleLeft);
+
+        // The banner file holds only a crop of the original (tools/build_banners.py); place it
+        // where that part of the full imageWidth x imageHeight image would be.
+        var crop = row.crop;
+        row.feature.style.backgroundSize = toPixels((crop[2] - crop[0]) * imageWidth) + ' ' + toPixels((crop[3] - crop[1]) * imageHeight);
+        row.feature.style.backgroundPosition = toPixels(imageX + (crop[0] * imageWidth) - visibleLeft) + ' ' + toPixels(imageY + (crop[1] * imageHeight));
+
+        setMask(row.feature, 'linear-gradient(to right, transparent 0, rgba(0,0,0,0.35) 25%, #000 50%, #000 100%)');
     }
 
-    var items = document.querySelectorAll('#gameography .game-list li');
-    Array.prototype.forEach.call(items, function (li) {
-        var title = li.querySelector('.game-title');
-        var meta = li.querySelector('.game-meta');
-        if (!title || !meta) return;
-        var entry = ART[title.textContent.trim()];
-        if (!entry || !entry.image) return;
+    function createBannerLayer(className, imageUrl) {
+        var layer = document.createElement('span');
+        layer.className = 'game-banner ' + className;
+        layer.setAttribute('aria-hidden', 'true');
+        layer.style.backgroundImage = 'url("' + imageUrl + '")';
+        return layer;
+    }
 
-        var url = 'url("' + entry.image + '")';
-        var bg = document.createElement('span');
-        bg.className = 'game-banner game-banner-bg';
-        bg.setAttribute('aria-hidden', 'true');
-        bg.style.backgroundImage = url;
-        var fg = document.createElement('span');
-        fg.className = 'game-banner game-banner-fg';
-        fg.setAttribute('aria-hidden', 'true');
-        fg.style.backgroundImage = url;
-        li.insertBefore(fg, li.firstChild);
-        li.insertBefore(bg, li.firstChild);
-        li.classList.add('has-banner');
+    var listItems = document.querySelectorAll('#gameography .game-list li');
+    Array.prototype.forEach.call(listItems, function (listItem) {
+        var title = listItem.querySelector('.game-title');
+        var meta = listItem.querySelector('.game-meta');
+        if (!title || !meta) {
+            return;
+        }
+        var art = ART[title.textContent.trim()];
+        if (!art || !art.image) {
+            return;
+        }
 
-        rows.push({ li: li, bg: bg, fg: fg, title: title, meta: meta,
-                    focus: entry.focus || [0.25, 0.25, 0.75, 0.75], aspect: entry.aspect || 16 / 9,
-                    crop: entry.crop || [0, 0, 1, 1] });
+        var background = createBannerLayer('game-banner-bg', art.image);
+        var feature = createBannerLayer('game-banner-fg', art.image);
+        listItem.insertBefore(feature, listItem.firstChild);
+        listItem.insertBefore(background, listItem.firstChild);
+        listItem.classList.add('has-banner');
+
+        rows.push({
+            listItem: listItem,
+            background: background,
+            feature: feature,
+            title: title,
+            meta: meta,
+            focus: art.focus || [0.25, 0.25, 0.75, 0.75],
+            aspect: art.aspect || (16 / 9),
+            crop: art.crop || [0, 0, 1, 1]
+        });
     });
 
-    if (!rows.length) return;
+    if (rows.length === 0) {
+        return;
+    }
 
-    function layoutAll() { rows.forEach(layout); }
-    layoutAll();
-    // Fonts can change text widths after the first layout
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutAll);
+    function layoutAllRows() {
+        rows.forEach(layoutRow);
+    }
+    layoutAllRows();
 
-    var pending = false;
+    // Web fonts can change text widths after the first layout
+    if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(layoutAllRows);
+    }
+
+    var layoutPending = false;
     window.addEventListener('resize', function () {
-        if (pending) return;
-        pending = true;
-        (window.requestAnimationFrame || setTimeout)(function () { pending = false; layoutAll(); });
+        if (layoutPending) {
+            return;
+        }
+        layoutPending = true;
+        window.requestAnimationFrame(function () {
+            layoutPending = false;
+            layoutAllRows();
+        });
     });
 })();

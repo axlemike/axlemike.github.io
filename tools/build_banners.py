@@ -30,7 +30,7 @@ BANNERS = ROOT / 'images' / 'gameography' / 'banners'
 SOURCE = BANNERS / 'source'
 CROPS_MD = SOURCE / 'CROPS.md'
 
-# Must match Javascript/gameography.js
+# Must match MAX_ART_LENGTH and FADE_LENGTH in Javascript/gameography.js
 MAX_LEN, FADE = 170, 36
 # Row heights the art can appear in (CSS px): rows are one line, ~46px; the range allows for other fonts and
 # font sizes. (When a long title would wrap, the studio/year wraps first and the art is hidden.)
@@ -49,7 +49,7 @@ TITLE = re.compile(r"'((?:[^'\\]|\\.)+)'\s*:\s*$")
 
 
 def layout(focus, aspect, length, height):
-    """Mirror of layout() in gameography.js, with the row's right end at x = 0.
+    """Mirror of layoutRow() in gameography.js, with the row's right end at x = 0.
     Returns (iw, ih, visible rect as fractions of the image) or None when nothing is drawn."""
     f0, f1, f2, f3 = focus
     start, end = -length, 0.0

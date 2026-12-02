@@ -1,9 +1,5 @@
-/* ==========================================================================
-   axlemike.github.io — site stylesheet
-   Conservative CSS on purpose: custom properties, flexbox, grid (with block
-   fallback), rgba. Newer features (clamp, env(), backdrop-filter,
-   :focus-visible) are always preceded by a plain fallback.
-   ========================================================================== */
+/* axlemike.github.io site stylesheet.
+   Newer features (clamp, env(), :focus-visible) are preceded by a plain fallback. */
 
 :root {
     /* Layout */
@@ -44,13 +40,9 @@
     /* Footer */
     --footer-link-color: #aeb4be;
     --footer-link-hover: #ffffff;
-
-    /* Shader cards */
-    --thumb-height: 180px;
-    --overlay-title-font: var(--font-body);
 }
 
-/* ---------------------------------------------------------------- base */
+/* Base */
 *,
 *::before,
 *::after {
@@ -161,7 +153,6 @@ ul {
 .main {
     margin-top: 20px;
     padding: 28px 32px;
-    background: rgba(10, 11, 16, 0.9);
     background: var(--panel-bg);
     border: 1px solid var(--panel-border);
     border-radius: 12px;
@@ -210,7 +201,7 @@ button:focus:not(:focus-visible) {
     padding-left: 1.2em;
 }
 
-/* ---------------------------------------------------------------- footer */
+/* Footer */
 footer {
     margin-top: 32px;
     padding-top: 16px;
@@ -243,9 +234,7 @@ footer a:hover {
     color: var(--footer-link-hover);
 }
 
-/* ==========================================================================
-   Sidebar
-   ========================================================================== */
+/* Sidebar */
 .sidenav {
     position: fixed;
     top: 0;
@@ -254,7 +243,6 @@ footer a:hover {
     width: var(--sidebar-width);
     height: 100%;
     padding: 24px 12px;
-    background-color: #06070b;
     background-color: var(--sidebar-bg);
     border-right: 1px solid var(--panel-border);
     font-family: var(--font-ui);
@@ -285,7 +273,7 @@ footer a:hover {
 }
 
 /* Top-level nav items */
-.sidebarLink {
+.sidebar-link {
     display: flex;
     align-items: center;
     width: 100%;
@@ -307,16 +295,16 @@ footer a:hover {
     appearance: none;
     transition: color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
 }
-.sidebarLink:hover,
-.has-submenu:hover > .sidebarLink,
-body:not(.using-mouse) .has-submenu:focus-within > .sidebarLink {
+.sidebar-link:hover,
+.has-submenu:hover > .sidebar-link,
+body:not(.using-mouse) .has-submenu:focus-within > .sidebar-link {
     background-color: var(--sidebar-hover-bg);
     color: var(--sidebar-hover-text);
 }
 
 /* Current page */
-.sidebarLink.active,
-.sidebarLink.active:hover {
+.sidebar-link.active,
+.sidebar-link.active:hover {
     background-color: var(--sidebar-active-bg);
     color: var(--sidebar-active-text);
     box-shadow: inset 3px 0 0 var(--accent);
@@ -327,10 +315,10 @@ body:not(.using-mouse) .has-submenu:focus-within > .sidebarLink {
     position: relative;
     margin-bottom: 4px;
 }
-.has-submenu > .sidebarLink {
+.has-submenu > .sidebar-link {
     margin-bottom: 0;
 }
-.has-submenu > .sidebarLink::after {
+.has-submenu > .sidebar-link::after {
     content: "\203A"; /* › */
     margin-left: auto;
     padding-left: 8px;
@@ -378,37 +366,32 @@ body:not(.using-mouse) .has-submenu:focus-within > .sidebarLink {
 
 /* Animated label inside a parent item when on one of its subpages
    (sidebar.js injects .title-current / .title-default spans) */
-.sidebarLink.has-animated {
+.sidebar-link.has-animated {
     position: relative;
     overflow: hidden;
     height: 42px;
 }
-.sidebarLink.has-animated span {
+.sidebar-link.has-animated span {
     position: absolute;
     left: 12px;
     top: 50%;
     white-space: nowrap;
-    -webkit-transform: translateY(-50%);
     transform: translateY(-50%);
     transition: transform 240ms cubic-bezier(.2, .9, .3, 1), opacity 180ms ease;
 }
-.sidebarLink.has-animated .title-current {
-    -webkit-transform: translateY(-50%) translateX(0);
+.sidebar-link.has-animated .title-current {
     transform: translateY(-50%) translateX(0);
     opacity: 1;
 }
-.sidebarLink.has-animated .title-default {
-    -webkit-transform: translateY(-50%) translateX(-100%);
+.sidebar-link.has-animated .title-default {
     transform: translateY(-50%) translateX(-100%);
     opacity: 0;
 }
-.sidebarLink.has-animated.show-default .title-current {
-    -webkit-transform: translateY(-50%) translateX(100%);
+.sidebar-link.has-animated.show-default .title-current {
     transform: translateY(-50%) translateX(100%);
     opacity: 0;
 }
-.sidebarLink.has-animated.show-default .title-default {
-    -webkit-transform: translateY(-50%) translateX(0);
+.sidebar-link.has-animated.show-default .title-default {
     transform: translateY(-50%) translateX(0);
     opacity: 1;
 }
@@ -417,14 +400,12 @@ body:not(.using-mouse) .has-submenu:focus-within > .sidebarLink {
 @media screen and (max-height: 520px) {
     .sidenav { padding-top: 12px; padding-bottom: 12px; }
     .sidenav .brand { padding-bottom: 10px; margin-bottom: 8px; font-size: 15px; }
-    .sidebarLink { min-height: 34px; padding: 7px 12px; margin-bottom: 2px; font-size: 14px; }
-    .sidebarLink.has-animated { height: 34px; }
+    .sidebar-link { min-height: 34px; padding: 7px 12px; margin-bottom: 2px; font-size: 14px; }
+    .sidebar-link.has-animated { height: 34px; }
     .has-submenu { margin-bottom: 2px; }
 }
 
-/* ==========================================================================
-   Page-specific content
-   ========================================================================== */
+/* Page-specific content */
 
 /* Gameography */
 .game-list {
@@ -512,8 +493,8 @@ body:not(.using-mouse) .has-submenu:focus-within > .sidebarLink {
 }
 
 /* Resume */
-.resumeHeader {
-    margin: 24px 0 8px;
+.resume-heading {
+    margin: 32px 0 8px;
     padding: 0 0 0 12px;
     border-left: 3px solid var(--accent);
     color: var(--heading-text);
@@ -521,17 +502,9 @@ body:not(.using-mouse) .has-submenu:focus-within > .sidebarLink {
     font-weight: 650;
     line-height: 1.3;
 }
-.resumeHeader:first-child {
+.resume-heading:first-child {
     margin-top: 0;
 }
-.ResumeEntry ul {
-    margin: 0;
-    padding-left: 1.3em;
-}
-.ResumeEntry li {
-    margin-bottom: 8px;
-}
-h2.resumeHeader { margin-top: 32px; }
 .resume-note {
     margin-top: -4px;
     color: var(--muted-text);
@@ -612,14 +585,10 @@ h2.resumeHeader { margin-top: 32px; }
     .resume-skills dd { margin-bottom: 10px; }
 }
 
-
-/* ==========================================================================
-   Project cards (student-projects.html)
-   ========================================================================== */
+/* Project cards (student-projects.html) */
 .project-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    grid-gap: 18px;
     gap: 18px;
     margin: 0 0 8px;
 }
@@ -691,484 +660,11 @@ h2.resumeHeader { margin-top: 32px; }
     margin-top: auto;
     padding-top: 4px;
 }
-.project-links .shader-btn {
+.project-links .pill-button {
     margin: 4px 8px 0 0;
 }
 
-/* ==========================================================================
-   Background shader canvas, overlay and toggle
-   ========================================================================== */
-#bg-canvas {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 0;
-    display: block;
-    pointer-events: none;
-}
-#bg-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 0;
-    overflow: hidden;
-    pointer-events: none;
-}
-/* The dim tint and the orbiting "test point lights" are drawn by the WebGL background shader
-   (Javascript/background_shader.js). The rules below are only a static fallback for when
-   WebGL is unavailable (html.bg-static): same tint and lights, without the rotation. */
-html.bg-static #bg-overlay {
-    /* Dims the background so text and cards read more easily */
-    background: rgba(5, 6, 10, 0.28);
-}
-/* "Test point lights": coloured lights orbiting the screen centre, like debug
-   lights dropped into a scene. Each light is a soft falloff with no hot core
-   (roughly 1/(1+d^2) attenuation, approximated with gradient stops).
-   Two rings counter-rotate so the colours drift past and blend into each other.
-   Each ring is a 150vmax square (bigger than the viewport diagonal) so its
-   edges never show while it rotates. Positions are % of that square:
-   50% is the screen centre, 23% offset is ~35vmax (outer), 14% is ~21vmax (inner).
-   Colours are "r, g, b" variables so each light is easy to retint. */
-html.bg-static #bg-overlay::before,
-html.bg-static #bg-overlay::after {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 150vmax;
-    height: 150vmax;
-    margin: -75vmax 0 0 -75vmax;
-}
-/* If you retune a light, change it in background_shader.js too (that is what most visitors see). */
-/* Outer ring: four lights, 90° apart */
-html.bg-static #bg-overlay::before {
-    --red: 255, 80, 70;
-    --green: 70, 225, 105;
-    --cyan: 60, 210, 230;
-    --blue: 80, 125, 255;
-    background:
-        radial-gradient(circle 48vmax at 73% 50%, rgba(var(--red), 0.18) 0%,   rgba(var(--red), 0.09) 14%,   rgba(var(--red), 0.033) 42%,   rgba(var(--red), 0) 100%),
-        radial-gradient(circle 48vmax at 50% 73%, rgba(var(--green), 0.17) 0%, rgba(var(--green), 0.085) 14%, rgba(var(--green), 0.032) 42%, rgba(var(--green), 0) 100%),
-        radial-gradient(circle 48vmax at 27% 50%, rgba(var(--cyan), 0.17) 0%,  rgba(var(--cyan), 0.085) 14%,  rgba(var(--cyan), 0.032) 42%,  rgba(var(--cyan), 0) 100%),
-        radial-gradient(circle 48vmax at 50% 27%, rgba(var(--blue), 0.19) 0%,  rgba(var(--blue), 0.095) 14%,  rgba(var(--blue), 0.036) 42%,  rgba(var(--blue), 0) 100%);
-}
-/* Inner ring: two lights on opposite sides, turning the other way */
-html.bg-static #bg-overlay::after {
-    --orange: 255, 140, 45;
-    --azure: 60, 165, 255;
-    background:
-        radial-gradient(circle 38vmax at 64% 50%, rgba(var(--orange), 0.17) 0%, rgba(var(--orange), 0.085) 14%, rgba(var(--orange), 0.03) 42%, rgba(var(--orange), 0) 100%),
-        radial-gradient(circle 38vmax at 36% 50%, rgba(var(--azure), 0.17) 0%,  rgba(var(--azure), 0.085) 14%,  rgba(var(--azure), 0.03) 42%,  rgba(var(--azure), 0) 100%);
-}
-
-/* Static fallback when WebGL is unavailable (set by background_shader.js) */
-html.bg-static body {
-    background-color: var(--bg);
-    background-image: radial-gradient(ellipse at 50% 45%, rgba(92, 198, 214, 0.10) 0%, rgba(143, 134, 240, 0.06) 28%, rgba(0, 0, 0, 0) 60%),
-                      linear-gradient(180deg, #070a12 0%, #030409 100%);
-    background-attachment: fixed;
-}
-
-.bg-toggle {
-    position: fixed;
-    right: 14px;
-    bottom: 14px;
-    right: calc(14px + env(safe-area-inset-right, 0px));
-    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
-    z-index: 900;
-    padding: 7px 12px;
-    border: 1px solid var(--panel-border);
-    border-radius: 999px;
-    background: rgba(12, 13, 18, 0.85);
-    color: var(--muted-text);
-    font-family: var(--font-ui);
-    font-size: 12px;
-    line-height: 1.2;
-    cursor: pointer;
-    -webkit-backdrop-filter: blur(6px);
-    backdrop-filter: blur(6px);
-    transition: color 160ms ease, border-color 160ms ease;
-}
-.bg-toggle:hover {
-    color: #ffffff;
-    border-color: rgba(92, 198, 214, 0.5);
-}
-
-/* ==========================================================================
-   Shader gallery (shadertoys.html)
-   ========================================================================== */
-.shader-grid {
-    padding: 8px 0 0;
-}
-.shader-grid-inner {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    grid-gap: 18px;
-    gap: 18px;
-}
-.shader-credits {
-    margin: 24px 0 0;
-    padding-top: 14px;
-    border-top: 1px solid var(--panel-border);
-    color: var(--muted-text);
-    font-size: 12px;
-    line-height: 1.6;
-}
-.shader-note,
-.shader-empty {
-    color: var(--muted-text);
-    font-size: 14px;
-}
-
-.shader-card {
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    border: 1px solid var(--panel-border);
-    border-radius: 10px;
-    background: rgba(18, 20, 28, 0.92);
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
-    transition: transform 180ms ease, box-shadow 220ms ease, border-color 220ms ease;
-}
-.shader-card:hover {
-    -webkit-transform: translateY(-3px);
-    transform: translateY(-3px);
-    border-color: rgba(92, 198, 214, 0.5);
-    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
-}
-
-/* Thumbnail: 16:9 box (padding hack works everywhere, no aspect-ratio needed) */
-.shader-thumb {
-    position: relative;
-    display: block;
-    width: 100%;
-    height: 0;
-    padding: 0 0 56.25%;
-    margin: 0;
-    border: 0;
-    overflow: hidden;
-    cursor: pointer;
-    background-color: #07080c;
-    background-image: radial-gradient(ellipse at 30% 20%, rgba(92, 198, 214, 0.14) 0%, rgba(0, 0, 0, 0) 55%),
-                      radial-gradient(ellipse at 80% 90%, rgba(143, 134, 240, 0.14) 0%, rgba(0, 0, 0, 0) 55%);
-    color: inherit;
-    font: inherit;
-    text-align: left;
-}
-.shader-thumb-img {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: -webkit-filter 200ms ease, filter 200ms ease, transform 300ms ease;
-}
-.shader-thumb:hover .shader-thumb-img,
-.shader-thumb:focus .shader-thumb-img {
-    -webkit-filter: brightness(1.12);
-    filter: brightness(1.12);
-}
-.shader-thumb-play {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 52px;
-    height: 52px;
-    margin: -26px 0 0 -26px;
-    border-radius: 50%;
-    background: rgba(5, 6, 10, 0.65);
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    color: #ffffff;
-    font-size: 18px;
-    line-height: 50px;
-    text-align: center;
-    text-indent: 3px;
-    opacity: 0.8;
-    transition: opacity 160ms ease, background-color 160ms ease, color 160ms ease, transform 160ms ease;
-}
-.shader-thumb:hover .shader-thumb-play,
-.shader-thumb:focus .shader-thumb-play {
-    opacity: 1;
-    background: rgba(92, 198, 214, 0.9);
-    color: #05060a;
-    -webkit-transform: scale(1.08);
-    transform: scale(1.08);
-}
-
-.shader-badges {
-    position: absolute;
-    left: 8px;
-    top: 8px;
-    display: flex;
-    flex-wrap: wrap;
-    pointer-events: none;
-}
-.shader-badge {
-    display: inline-block;
-    margin: 0 6px 6px 0;
-    padding: 3px 8px;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 999px;
-    background: rgba(0, 0, 0, 0.62);
-    color: #d8dce3;
-    font-size: 11px;
-    line-height: 1.3;
-    white-space: nowrap;
-}
-.shader-badge-multipass { color: var(--accent); }
-
-.shader-card-body {
-    display: flex;
-    flex: 1 1 auto;
-    align-items: center;
-    justify-content: space-between;
-    padding: 12px 14px;
-}
-.shader-card-title {
-    flex: 1 1 auto;
-    margin: 0 10px 0 0;
-    color: var(--heading-text);
-    font-size: 15px;
-    font-weight: 600;
-    line-height: 1.3;
-}
-.shader-card-actions {
-    display: flex;
-    flex: 0 0 auto;
-}
-.shader-card-actions .shader-btn { margin: 0; }
-
-/* Buttons (used on cards and in the modal) */
-.shader-btn,
-main a.shader-btn,
-main a.shader-btn:visited {
-    display: inline-block;
-    margin: 0 8px 0 0;
-    padding: 7px 14px;
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.04);
-    color: var(--body-text);
-    font-family: var(--font-ui);
-    font-size: 13px;
-    font-weight: 500;
-    line-height: 1.2;
-    text-decoration: none;
-    cursor: pointer;
-    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
-}
-.shader-btn:hover,
-.shader-btn:focus,
-main a.shader-btn:hover {
-    border-color: rgba(92, 198, 214, 0.6);
-    color: #ffffff;
-    text-decoration: none;
-}
-
-/* Live-run modal */
-html.modal-open,
-html.modal-open body {
-    overflow: hidden;
-}
-.shader-modal {
-    position: fixed;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    z-index: 2200;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 16px;
-    overflow: auto;
-    background: rgba(0, 0, 0, 0.92);
-}
-.shader-modal-box {
-    max-width: 100%;
-    margin: auto;
-}
-.shader-modal-head {
-    display: flex;
-    align-items: center;
-    margin: 0 0 12px;
-}
-.shader-modal-title {
-    flex: 1 1 auto;
-    margin: 0 12px 0 0;
-    color: #ffffff;
-    font-family: var(--overlay-title-font);
-    font-size: 18px;
-    font-weight: 650;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-.shader-modal-head .shader-btn {
-    flex: 0 0 auto;
-    color: var(--body-text);
-}
-.shader-modal-close {
-    flex: 0 0 auto;
-    width: 40px;
-    height: 40px;
-    margin-left: 4px;
-    border: none;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.08);
-    color: #ffffff;
-    font-size: 18px;
-    cursor: pointer;
-}
-.shader-modal-close:hover { background: rgba(255, 255, 255, 0.18); }
-.shader-stage {
-    position: relative;
-    max-width: 100%;
-    overflow: hidden;
-    border-radius: 8px;
-    background: #000;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
-}
-.shader-canvas {
-    display: block;
-    width: 100%;
-    height: 100%;
-    outline: none;
-}
-.shader-status {
-    position: absolute;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    color: var(--muted-text);
-    font-size: 14px;
-    text-align: center;
-}
-.shader-status-error { color: #ffb4b4; }
-.shader-status a { color: var(--accent); }
-.shader-modal-hint {
-    margin: 10px 2px 0;
-    color: var(--muted-text);
-    font-size: 13px;
-}
-
-@media (hover: none) {
-    .shader-card:hover { -webkit-transform: none; transform: none; }
-}
-
-/* ==========================================================================
-   Tablets and phones: the sidebar becomes a wrapping top bar.
-   Fly-outs don't work with touch, so the menu is flattened: every submenu
-   link is shown as its own tab and the About / Projects parent labels are hidden.
-   ========================================================================== */
-@media (max-width: 768px) {
-    body {
-        margin-left: 0;
-        padding: 0 16px 72px;
-        padding-left: calc(16px + env(safe-area-inset-left, 0px));
-        padding-right: calc(16px + env(safe-area-inset-right, 0px));
-    }
-
-    .sidenav {
-        position: relative;
-        z-index: 1000;
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        width: auto;
-        height: auto;
-        margin: 0 -16px;
-        padding: 10px 12px;
-        padding-top: calc(10px + env(safe-area-inset-top, 0px));
-        border-right: none;
-        border-bottom: 1px solid var(--panel-border);
-    }
-
-    .sidenav .brand {
-        flex: 1 0 100%;
-        margin: 0 0 8px;
-        padding: 2px 6px 10px;
-        font-size: 16px;
-    }
-    .sidenav .brand span { display: inline; margin: 0 0 0 8px; font-size: 11px; }
-
-    .sidebarLink {
-        width: auto;
-        min-height: 0;
-        margin: 0 4px 4px 0;
-        padding: 8px 12px;
-        font-size: 15px;
-    }
-    /* Flatten the menu: the wrappers drop out of layout so their links
-       become siblings of Home / Blog and wrap together as tabs. */
-    .has-submenu,
-    .has-submenu .submenu,
-    .has-submenu:hover .submenu,
-    .has-submenu:focus-within .submenu {
-        display: contents;
-    }
-    .has-submenu > .sidebarLink { display: none; }
-
-    /* Submenu links styled like the top-level tabs */
-    .submenu a,
-    .submenu a:visited {
-        display: flex;
-        align-items: center;
-        margin: 0 4px 4px 0;
-        padding: 8px 12px;
-        border-radius: 8px;
-        color: var(--sidebar-text);
-        font-size: 15px;
-        font-weight: 500;
-    }
-    .submenu a:hover,
-    .submenu a:focus {
-        background-color: var(--sidebar-hover-bg);
-        color: var(--sidebar-hover-text);
-    }
-
-    /* Current page (sidebar.js sets aria-current on the matching link) */
-    .sidebarLink.active,
-    .sidebarLink.active:hover,
-    .submenu a[aria-current="page"],
-    .submenu a[aria-current="page"]:hover {
-        background-color: var(--sidebar-active-bg);
-        color: var(--sidebar-active-text);
-        box-shadow: inset 0 -2px 0 var(--accent);
-    }
-
-    header { padding-top: 28px; }
-    .main { margin-top: 14px; padding: 20px 18px; border-radius: 10px; }
-
-    .shader-grid-inner { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
-    .shader-modal { padding: 10px; }
-}
-
-@media (max-width: 380px) {
-    .main { padding: 18px 14px; }
-    .shader-grid-inner { grid-template-columns: 1fr; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-        transition-duration: 0.01ms !important;
-        animation-duration: 0.01ms !important;
-    }
-}
-
-/* ---------------------------------------------------------------- Personal engine section (github.html) */
+/* Personal engine section (github.html) */
 .engine-section {
     margin-top: 28px;
 }
@@ -1192,7 +688,7 @@ html.modal-open body {
     font-size: 14px;
 }
 
-/* ---------------------------------------------------------------- GitHub contribution calendar (github.html) */
+/* GitHub contribution calendar (github.html) */
 .gh-contrib-section {
     margin-top: 28px;
 }
@@ -1334,9 +830,469 @@ html.modal-open body {
     margin: 0;
 }
 
-/* ==========================================================================
-   Print / Save as PDF
-   ========================================================================== */
+/* Background shader canvas, overlay and toggle */
+#bg-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    display: block;
+    pointer-events: none;
+}
+#bg-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+/* The dim tint and the orbiting "test point lights" are drawn by the WebGL background shader
+   (Javascript/background_shader.js). The rules below are only a static fallback for when
+   WebGL is unavailable (html.bg-static): same tint and lights, without the rotation. */
+html.bg-static #bg-overlay {
+    /* Dims the background so text and cards read more easily */
+    background: rgba(5, 6, 10, 0.28);
+}
+/* "Test point lights": coloured lights orbiting the screen centre, like debug
+   lights dropped into a scene. Each light is a soft falloff with no hot core
+   (roughly 1/(1+d^2) attenuation, approximated with gradient stops).
+   Two rings counter-rotate so the colours drift past and blend into each other.
+   Each ring is a 150vmax square (bigger than the viewport diagonal) so its
+   edges never show while it rotates. Positions are % of that square:
+   50% is the screen centre, 23% offset is ~35vmax (outer), 14% is ~21vmax (inner).
+   Colours are "r, g, b" variables so each light is easy to retint. */
+html.bg-static #bg-overlay::before,
+html.bg-static #bg-overlay::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 150vmax;
+    height: 150vmax;
+    margin: -75vmax 0 0 -75vmax;
+}
+/* If you retune a light, change it in background_shader.js too (that is what most visitors see). */
+/* Outer ring: four lights, 90° apart */
+html.bg-static #bg-overlay::before {
+    --red: 255, 80, 70;
+    --green: 70, 225, 105;
+    --cyan: 60, 210, 230;
+    --blue: 80, 125, 255;
+    background:
+        radial-gradient(circle 48vmax at 73% 50%, rgba(var(--red), 0.18) 0%,   rgba(var(--red), 0.09) 14%,   rgba(var(--red), 0.033) 42%,   rgba(var(--red), 0) 100%),
+        radial-gradient(circle 48vmax at 50% 73%, rgba(var(--green), 0.17) 0%, rgba(var(--green), 0.085) 14%, rgba(var(--green), 0.032) 42%, rgba(var(--green), 0) 100%),
+        radial-gradient(circle 48vmax at 27% 50%, rgba(var(--cyan), 0.17) 0%,  rgba(var(--cyan), 0.085) 14%,  rgba(var(--cyan), 0.032) 42%,  rgba(var(--cyan), 0) 100%),
+        radial-gradient(circle 48vmax at 50% 27%, rgba(var(--blue), 0.19) 0%,  rgba(var(--blue), 0.095) 14%,  rgba(var(--blue), 0.036) 42%,  rgba(var(--blue), 0) 100%);
+}
+/* Inner ring: two lights on opposite sides, turning the other way */
+html.bg-static #bg-overlay::after {
+    --orange: 255, 140, 45;
+    --azure: 60, 165, 255;
+    background:
+        radial-gradient(circle 38vmax at 64% 50%, rgba(var(--orange), 0.17) 0%, rgba(var(--orange), 0.085) 14%, rgba(var(--orange), 0.03) 42%, rgba(var(--orange), 0) 100%),
+        radial-gradient(circle 38vmax at 36% 50%, rgba(var(--azure), 0.17) 0%,  rgba(var(--azure), 0.085) 14%,  rgba(var(--azure), 0.03) 42%,  rgba(var(--azure), 0) 100%);
+}
+
+/* Static fallback when WebGL is unavailable (set by background_shader.js) */
+html.bg-static body {
+    background-color: var(--bg);
+    background-image: radial-gradient(ellipse at 50% 45%, rgba(92, 198, 214, 0.10) 0%, rgba(143, 134, 240, 0.06) 28%, rgba(0, 0, 0, 0) 60%),
+                      linear-gradient(180deg, #070a12 0%, #030409 100%);
+    background-attachment: fixed;
+}
+
+.bg-toggle {
+    position: fixed;
+    right: 14px;
+    bottom: 14px;
+    right: calc(14px + env(safe-area-inset-right, 0px));
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    z-index: 900;
+    padding: 7px 12px;
+    border: 1px solid var(--panel-border);
+    border-radius: 999px;
+    background: rgba(12, 13, 18, 0.85);
+    color: var(--muted-text);
+    font-family: var(--font-ui);
+    font-size: 12px;
+    line-height: 1.2;
+    cursor: pointer;
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    transition: color 160ms ease, border-color 160ms ease;
+}
+.bg-toggle:hover {
+    color: #ffffff;
+    border-color: rgba(92, 198, 214, 0.5);
+}
+
+/* Shader gallery (shadertoys.html) */
+.shader-grid {
+    padding: 8px 0 0;
+}
+.shader-grid-inner {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 18px;
+}
+.shader-credits {
+    margin: 24px 0 0;
+    padding-top: 14px;
+    border-top: 1px solid var(--panel-border);
+    color: var(--muted-text);
+    font-size: 12px;
+    line-height: 1.6;
+}
+.shader-note,
+.shader-empty {
+    color: var(--muted-text);
+    font-size: 14px;
+}
+
+.shader-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--panel-border);
+    border-radius: 10px;
+    background: rgba(18, 20, 28, 0.92);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+    transition: transform 180ms ease, box-shadow 220ms ease, border-color 220ms ease;
+}
+.shader-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(92, 198, 214, 0.5);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+}
+
+/* Thumbnail: 16:9 box (padding hack works everywhere, no aspect-ratio needed) */
+.shader-thumb {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 0;
+    padding: 0 0 56.25%;
+    margin: 0;
+    border: 0;
+    overflow: hidden;
+    cursor: pointer;
+    background-color: #07080c;
+    background-image: radial-gradient(ellipse at 30% 20%, rgba(92, 198, 214, 0.14) 0%, rgba(0, 0, 0, 0) 55%),
+                      radial-gradient(ellipse at 80% 90%, rgba(143, 134, 240, 0.14) 0%, rgba(0, 0, 0, 0) 55%);
+    color: inherit;
+    font: inherit;
+    text-align: left;
+}
+.shader-thumb-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: filter 200ms ease, transform 300ms ease;
+}
+.shader-thumb:hover .shader-thumb-img,
+.shader-thumb:focus .shader-thumb-img {
+    filter: brightness(1.12);
+}
+.shader-thumb-play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 52px;
+    height: 52px;
+    margin: -26px 0 0 -26px;
+    border-radius: 50%;
+    background: rgba(5, 6, 10, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #ffffff;
+    font-size: 18px;
+    line-height: 50px;
+    text-align: center;
+    text-indent: 3px;
+    opacity: 0.8;
+    transition: opacity 160ms ease, background-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+.shader-thumb:hover .shader-thumb-play,
+.shader-thumb:focus .shader-thumb-play {
+    opacity: 1;
+    background: rgba(92, 198, 214, 0.9);
+    color: #05060a;
+    transform: scale(1.08);
+}
+
+.shader-badges {
+    position: absolute;
+    left: 8px;
+    top: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    pointer-events: none;
+}
+.shader-badge {
+    display: inline-block;
+    margin: 0 6px 6px 0;
+    padding: 3px 8px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.62);
+    color: #d8dce3;
+    font-size: 11px;
+    line-height: 1.3;
+    white-space: nowrap;
+}
+.shader-badge-multipass { color: var(--accent); }
+
+.shader-card-body {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 14px;
+}
+.shader-card-title {
+    flex: 1 1 auto;
+    margin: 0 10px 0 0;
+    color: var(--heading-text);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+.shader-card-actions {
+    display: flex;
+    flex: 0 0 auto;
+}
+.shader-card-actions .pill-button { margin: 0; }
+
+/* Buttons (used on cards and in the modal) */
+.pill-button,
+main a.pill-button,
+main a.pill-button:visited {
+    display: inline-block;
+    margin: 0 8px 0 0;
+    padding: 7px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--body-text);
+    font-family: var(--font-ui);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.2;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+.pill-button:hover,
+.pill-button:focus,
+main a.pill-button:hover {
+    border-color: rgba(92, 198, 214, 0.6);
+    color: #ffffff;
+    text-decoration: none;
+}
+
+/* Live-run modal */
+html.modal-open,
+html.modal-open body {
+    overflow: hidden;
+}
+.shader-modal {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 2200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    overflow: auto;
+    background: rgba(0, 0, 0, 0.92);
+}
+.shader-modal-box {
+    max-width: 100%;
+    margin: auto;
+}
+.shader-modal-head {
+    display: flex;
+    align-items: center;
+    margin: 0 0 12px;
+}
+.shader-modal-title {
+    flex: 1 1 auto;
+    margin: 0 12px 0 0;
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 650;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.shader-modal-head .pill-button {
+    flex: 0 0 auto;
+    color: var(--body-text);
+}
+.shader-modal-close {
+    flex: 0 0 auto;
+    width: 40px;
+    height: 40px;
+    margin-left: 4px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    font-size: 18px;
+    cursor: pointer;
+}
+.shader-modal-close:hover { background: rgba(255, 255, 255, 0.18); }
+.shader-stage {
+    position: relative;
+    max-width: 100%;
+    overflow: hidden;
+    border-radius: 8px;
+    background: #000;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+}
+.shader-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    outline: none;
+}
+.shader-status {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    color: var(--muted-text);
+    font-size: 14px;
+    text-align: center;
+}
+.shader-status-error { color: #ffb4b4; }
+.shader-status a { color: var(--accent); }
+.shader-modal-hint {
+    margin: 10px 2px 0;
+    color: var(--muted-text);
+    font-size: 13px;
+}
+
+@media (hover: none) {
+    .shader-card:hover { transform: none; }
+}
+
+/* Tablets and phones: the sidebar becomes a wrapping top bar.
+   Fly-outs don't work with touch, so the menu is flattened: every submenu
+   link is shown as its own tab and the About / Projects parent labels are hidden. */
+@media (max-width: 768px) {
+    body {
+        margin-left: 0;
+        padding: 0 16px 72px;
+        padding-left: calc(16px + env(safe-area-inset-left, 0px));
+        padding-right: calc(16px + env(safe-area-inset-right, 0px));
+    }
+
+    .sidenav {
+        position: relative;
+        z-index: 1000;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        width: auto;
+        height: auto;
+        margin: 0 -16px;
+        padding: 10px 12px;
+        padding-top: calc(10px + env(safe-area-inset-top, 0px));
+        border-right: none;
+        border-bottom: 1px solid var(--panel-border);
+    }
+
+    .sidenav .brand {
+        flex: 1 0 100%;
+        margin: 0 0 8px;
+        padding: 2px 6px 10px;
+        font-size: 16px;
+    }
+    .sidenav .brand span { display: inline; margin: 0 0 0 8px; font-size: 11px; }
+
+    .sidebar-link {
+        width: auto;
+        min-height: 0;
+        margin: 0 4px 4px 0;
+        padding: 8px 12px;
+        font-size: 15px;
+    }
+    /* Flatten the menu: the wrappers drop out of layout so their links
+       become siblings of Home / Blog and wrap together as tabs. */
+    .has-submenu,
+    .has-submenu .submenu,
+    .has-submenu:hover .submenu,
+    .has-submenu:focus-within .submenu {
+        display: contents;
+    }
+    .has-submenu > .sidebar-link { display: none; }
+
+    /* Submenu links styled like the top-level tabs */
+    .submenu a,
+    .submenu a:visited {
+        display: flex;
+        align-items: center;
+        margin: 0 4px 4px 0;
+        padding: 8px 12px;
+        border-radius: 8px;
+        color: var(--sidebar-text);
+        font-size: 15px;
+        font-weight: 500;
+    }
+    .submenu a:hover,
+    .submenu a:focus {
+        background-color: var(--sidebar-hover-bg);
+        color: var(--sidebar-hover-text);
+    }
+
+    /* Current page (sidebar.js sets aria-current on the matching link) */
+    .sidebar-link.active,
+    .sidebar-link.active:hover,
+    .submenu a[aria-current="page"],
+    .submenu a[aria-current="page"]:hover {
+        background-color: var(--sidebar-active-bg);
+        color: var(--sidebar-active-text);
+        box-shadow: inset 0 -2px 0 var(--accent);
+    }
+
+    header { padding-top: 28px; }
+    .main { margin-top: 14px; padding: 20px 18px; border-radius: 10px; }
+
+    .shader-grid-inner { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+    .shader-modal { padding: 10px; }
+}
+
+@media (max-width: 380px) {
+    .main { padding: 18px 14px; }
+    .shader-grid-inner { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
+
+/* Print / Save as PDF */
 .print-header { display: none; }
 
 @media print {
@@ -1395,7 +1351,7 @@ html.modal-open body {
 
     /* Resume */
     .lead { font-size: 11pt; margin-bottom: 4pt; }
-    h2.resumeHeader { margin: 14pt 0 6pt; font-size: 13pt; }
+    .resume-heading { margin: 14pt 0 6pt; font-size: 13pt; }
     .resume-company { margin-bottom: 10pt; padding-left: 10pt; }
     .resume-head, .resume-title, .resume-project { break-after: avoid; }
     .resume-company-name { font-size: 12pt; }

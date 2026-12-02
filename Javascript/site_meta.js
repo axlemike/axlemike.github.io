@@ -1,28 +1,36 @@
-// Central site metadata and shared helpers.
+// Site-wide metadata and helpers shared by the other scripts.
 window.SITE_YEAR = new Date().getFullYear();
 
-// Single source of truth for whether the background shader should run.
-// Stored preference wins; otherwise default ON unless the user prefers reduced motion.
+// Whether the background shader should run: a stored preference wins, otherwise on unless the
+// visitor prefers reduced motion.
 window.getBgShaderEnabled = function () {
-  try {
-    var v = localStorage.getItem('bgShaderEnabled');
-    if (v === '1') return true;
-    if (v === '0') return false;
-  } catch (e) { /* storage unavailable (private mode etc.) */ }
-  try {
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
-  } catch (e) {}
-  return true;
+    var storedValue = null;
+    // localStorage throws a SecurityError when storage is blocked (some private modes).
+    try {
+        storedValue = window.localStorage.getItem('bgShaderEnabled');
+    } catch (error) {
+        storedValue = null;
+    }
+    if (storedValue === '1') {
+        return true;
+    }
+    if (storedValue === '0') {
+        return false;
+    }
+    return !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 };
 
 window.setBgShaderEnabled = function (enabled) {
-  try { localStorage.setItem('bgShaderEnabled', enabled ? '1' : '0'); } catch (e) {}
+    try {
+        window.localStorage.setItem('bgShaderEnabled', enabled ? '1' : '0');
+    } catch (error) {
+        // Storage blocked: the choice only lasts for this page view.
+    }
 };
 
-// Set copyright year in all .copyright-year spans
 document.addEventListener('DOMContentLoaded', function () {
-  var spans = document.querySelectorAll('.copyright-year');
-  for (var i = 0; i < spans.length; i++) {
-    spans[i].textContent = window.SITE_YEAR;
-  }
+    var yearElements = document.querySelectorAll('.copyright-year');
+    for (var index = 0; index < yearElements.length; index++) {
+        yearElements[index].textContent = window.SITE_YEAR;
+    }
 });
