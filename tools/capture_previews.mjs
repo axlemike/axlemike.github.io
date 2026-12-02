@@ -1,5 +1,5 @@
 // Renders a preview image for every shader in shadertoys/shaders_public.json using the
-// site's own ShadertoyRunner, and writes them to shadertoys/previews/<shader-name>.jpg.
+// site's own ShadertoyRunner, and writes them to shadertoys/previews/<shader-name>.webp.
 //
 // Usage (Node 22+, Chrome or Edge installed):
 //   node tools/capture_previews.mjs                 # all shaders
@@ -37,7 +37,7 @@ const CHROME_CANDIDATES = [
 ].filter(Boolean);
 
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json',
-  '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.svg': 'image/svg+xml' };
+  '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml' };
 
 function serve() {
   const server = createServer(async (req, res) => {
@@ -112,13 +112,13 @@ async function main() {
           r.step(1 / 60);
           if (i % 15 === 14) await new Promise(res => setTimeout(res, 0));   // let the GPU breathe
         }
-        const url = c.toDataURL('image/jpeg', 0.85);
+        const url = c.toDataURL('image/webp', 0.85);
         r.destroy();
         return { url };
       })()`);
       if (result.error) { failures.push(`${sid} ${sh.info.name}: ${result.error}`); console.log(`FAIL  ${sid}  ${sh.info.name}`); continue; }
       const buf = Buffer.from(result.url.split(',')[1], 'base64');
-      await writeFile(join(OUT_DIR, slugify(sh.info.name) + '.jpg'), buf);
+      await writeFile(join(OUT_DIR, slugify(sh.info.name) + '.webp'), buf);
       console.log(`ok    ${sid}  ${sh.info.name.padEnd(32)} ${(buf.length / 1024).toFixed(0)} KB  ${Date.now() - t0} ms`);
     }
 

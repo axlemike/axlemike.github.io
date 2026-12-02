@@ -3,7 +3,7 @@
    - Loads shadertoys/shaders_public.json (the Shadertoy export). On file://, where fetch is
      blocked, it loads the generated JS copy instead (tools/build_shader_data.mjs), plus a
      data-URI texture bundle on demand, so shaders also run when the page is opened from disk.
-   - Each card shows a pre-rendered preview (shadertoys/previews/<shader-name>.jpg), so the grid
+   - Each card shows a pre-rendered preview (shadertoys/previews/<shader-name>.webp), so the grid
      looks right on every device, with or without WebGL.
    - The play button opens a modal that renders the shader live with ShadertoyRunner (WebGL2).
    ES5 only.
@@ -147,7 +147,7 @@
             image.style.display = 'none';
             card.classList.add('no-preview');
         };
-        image.src = PREVIEW_DIRECTORY + item.slug + '.jpg';
+        image.src = PREVIEW_DIRECTORY + item.slug + '.webp';
         thumbnail.appendChild(image);
 
         if (runsHere) {

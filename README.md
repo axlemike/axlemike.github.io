@@ -10,7 +10,7 @@ Opening the files directly (`file://`) also works, including live shaders.
 - `shadertoys/shaders_public.json` — Shadertoy export of the shaders (code + inputs).
 - `shadertoys/media/textures/`, `shadertoys/media/cubemaps/` — textures the shaders use (Shadertoy doesn't allow cross-site use of its media).
   A fresh Shadertoy export references media by hash; `tools/media_names.json` maps those to the readable names.
-- `shadertoys/previews/<shader-name>.jpg` — card preview images, rendered from the shaders themselves.
+- `shadertoys/previews/<shader-name>.webp` — card preview images, rendered from the shaders themselves.
 - `Javascript/shadertoy_runner.js` — WebGL2 Shadertoy-compatible renderer used by the Run button.
 
 After updating the JSON or media, regenerate the file:// bundles and previews (Node 22+, Chrome or Edge installed):
