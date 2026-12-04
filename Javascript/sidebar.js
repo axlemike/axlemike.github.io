@@ -16,7 +16,7 @@
         '            <a href="bio.html">Bio</a>',
         '            <a href="resume.html">Resume</a>',
         '            <a href="https://www.linkedin.com/in/axlemke" target="_blank" rel="noopener">LinkedIn</a>',
-        '            <a href="https://twitter.com/axlemke" target="_blank" rel="noopener">Twitter</a>',
+        '            <a href="https://x.com/axlemke" target="_blank" rel="noopener">X / Twitter</a>',
         '        </div>',
         '    </div>',
         '    <div class="has-submenu">',
