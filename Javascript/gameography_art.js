@@ -12,11 +12,11 @@
 */
 window.GAMEOGRAPHY_ART = {
     // Sports titles: framed on the title logo
-    'FC 27':               { image: 'images/gameography/banners/fc-27.webp', focus: [0.04, 0.4, 0.46, 0.64], crop: [0, 0.267, 0.581, 0.773] },
+    'FC 27':               { image: 'images/gameography/banners/fc-27.webp', focus: [0.04, 0.42, 0.46, 0.6], crop: [0, 0.257, 0.549, 0.763] },
     'NHL 27':              { image: 'images/gameography/banners/nhl-27.webp', focus: [0.06, 0.42, 0.45, 0.64], crop: [0, 0.293, 0.56, 0.767] },
     'Madden NFL 27':       { image: 'images/gameography/banners/madden-nfl-27.webp', focus: [0.28, 0.03, 0.72, 0.28], aspect: 2, crop: [0.128, 0, 0.812, 0.57] },
     'College Football 27': { image: 'images/gameography/banners/college-football-27.webp', focus: [0.3, 0.03, 0.72, 0.25], crop: [0.154, 0, 0.815, 0.487] },
-    'UFC 6':               { image: 'images/gameography/banners/ufc-6.webp', focus: [0.05, 0.4, 0.45, 0.6], crop: [0, 0.258, 0.536, 0.742] },
+    'UFC 6':               { image: 'images/gameography/banners/ufc-6.webp', focus: [0.07, 0.406, 0.42, 0.586], crop: [0, 0.282, 0.498, 0.71] },
     'NBA Live 18':         { image: 'images/gameography/banners/nba-live-18.webp', focus: [0.33, 0.33, 0.65, 0.58], crop: [0.088, 0.257, 0.834, 0.653] },
     'NBA Live 16':         { image: 'images/gameography/banners/nba-live-16.webp', focus: [0.34, 0.36, 0.67, 0.63], crop: [0.072, 0.292, 0.875, 0.698] },
     'NBA Live 15':         { image: 'images/gameography/banners/nba-live-15.webp', focus: [0.52, 0.2, 0.95, 0.52], crop: [0.076, 0.101, 1, 0.619] },

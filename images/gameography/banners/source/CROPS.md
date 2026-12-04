@@ -6,11 +6,11 @@ part of its original in this folder that a row can ever show. Crops in fractions
 
 | Title | Original | Crop (fractions) | Crop (px) | Banner | Size |
 |---|---|---|---|---|---|
-| FC 27 | `fc-27.jpg` (960x540) | `[0, 0.267, 0.581, 0.773]` | 0,144 to 558,417 | 328x161 | 5 KB |
+| FC 27 | `fc-27.jpg` (960x540) | `[0, 0.257, 0.549, 0.763]` | 0,139 to 527,412 | 310x161 | 16 KB |
 | NHL 27 | `nhl-27.jpg` (960x540) | `[0, 0.293, 0.56, 0.767]` | 0,158 to 538,414 | 341x162 | 10 KB |
 | Madden NFL 27 | `madden-nfl-27.jpg` (960x480) | `[0.128, 0, 0.812, 0.57]` | 123,0 to 780,274 | 369x154 | 10 KB |
 | College Football 27 | `college-football-27.jpg` (960x540) | `[0.154, 0, 0.815, 0.487]` | 148,0 to 782,263 | 373x155 | 18 KB |
-| UFC 6 | `ufc-6.jpg` (960x540) | `[0, 0.258, 0.536, 0.742]` | 0,139 to 515,401 | 318x162 | 3 KB |
+| UFC 6 | `ufc-6.jpg` (960x540) | `[0, 0.282, 0.498, 0.71]` | 0,152 to 478,383 | 337x163 | 3 KB |
 | NBA Live 18 | `nba-live-18.jpg` (960x540) | `[0.088, 0.257, 0.834, 0.653]` | 84,139 to 801,353 | 553x165 | 17 KB |
 | NBA Live 16 | `nba-live-16.jpg` (960x540) | `[0.072, 0.292, 0.875, 0.698]` | 69,158 to 840,377 | 577x164 | 13 KB |
 | NBA Live 15 | `nba-live-15.jpg` (960x540) | `[0.076, 0.101, 1, 0.619]` | 73,55 to 960,334 | 509x161 | 13 KB |

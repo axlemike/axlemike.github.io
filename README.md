@@ -13,7 +13,14 @@ Opening the files directly (`file://`) also works, including live shaders.
 - `shadertoys/previews/<shader-name>.webp` — card preview images, rendered from the shaders themselves.
 - `Javascript/shadertoy_runner.js` — WebGL2 Shadertoy-compatible renderer used by the Run button.
 
-After updating the JSON or media, regenerate the file:// bundles and previews (Node 22+, Chrome or Edge installed):
+To add or update shaders:
+
+1. On shadertoy.com, export your public shaders.
+2. Put the `.json` file in `shadertoys/import/` (created on the first run, not committed).
+3. Run `update_shaders.bat` (Node 22+, Chrome or Edge installed). Add `--all` to re-render every preview.
+
+It imports the export, downloads any new textures, rebuilds the file:// copies, deletes previews of removed or
+renamed shaders and renders previews for new or changed ones. The steps can also be run on their own:
 
     node tools/build_shader_data.mjs           # file:// copies of the JSON + textures
     node tools/capture_previews.mjs            # all shaders
